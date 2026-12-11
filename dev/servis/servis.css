@@ -144,3 +144,10 @@
 .svtest button{margin:3px}
 .svprev{position:fixed;left:-30px;bottom:18px;z-index:99;transform:rotate(45deg);background:#c0392b;color:#fff;font:800 .56rem var(--display);padding:2px 34px;letter-spacing:.1em;pointer-events:none;opacity:.85;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.twk,.steam,.flame,.beam,.mote,.glint,.cu.want .bub,.brn.on .fire{animation:none!important}}
+
+/* oyun ekranı: mutfak altta, başparmağa yakın */
+.svin.play .mutfak{margin-top:auto;padding:6px 10px 10px;border-radius:18px;background:linear-gradient(180deg,rgba(120,72,32,.55),rgba(60,34,14,.75));box-shadow:inset 0 2px 0 rgba(255,220,160,.15),0 -6px 18px rgba(0,0,0,.35)}
+.svin.play .brn{max-width:min(150px,31vw)}
+.svin.play .tray{justify-content:safe center}
+.svin.play .stk{width:clamp(64px,18vw,82px)}
+.svin.play .svtip{margin:10px 6px}

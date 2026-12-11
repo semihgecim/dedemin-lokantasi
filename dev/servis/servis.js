@@ -162,10 +162,10 @@ function svStart(dk){const m=MG(),D=SV_DIFF[dk]||SV_DIFF.kolay,P=REWARDS.perks()
   svOpen(`<div class="svtop"><h2>Servis saati · ${D.n}</h2><span class="svlira">${LIRA} <span id="svRun">0</span></span><button class="svx" type="button" id="svP" aria-label="Mola">❚❚</button></div>
    <div class="svhud"><div class="svtime" id="svT"><i></i></div><span class="svsec" id="svS">${D.t}</span><span class="svcombo" id="svC"></span></div>
    ${svScene("svPlay")}
-   <div class="svlbl">Ocak</div><div class="ocak" id="svO"></div>
+   <div class="svtip" id="svTip">Tezgâhtan bir tabağa dokun, ocakta ısınsın. Isınınca misafire dokun.</div>
+   <div class="mutfak"><div class="svlbl">Ocak</div><div class="ocak" id="svO"></div>
    <div class="svhand" id="svH"></div>
-   <div class="svlbl">Tezgâh</div><div class="tray" id="svTr"></div>
-   <div class="svtip" id="svTip">Tezgâhtan bir tabağa dokun, ocakta ısınsın. Isınınca misafire dokun.</div>`);
+   <div class="svlbl">Tezgâh</div><div class="tray" id="svTr"></div></div>`).firstElementChild.classList.add("play");
   $("svP").onclick=()=>svPause(true);
   svRenderBurners();svRenderTray();svRenderHand();
   SFX("level");g.last=performance.now();requestAnimationFrame(svLoop);}
@@ -178,7 +178,7 @@ function svSpawn(){const g=SVG_;const used=g.cust.filter(u=>!u.gone).map(u=>u.se
   const busyP=g.cust.filter(u=>!u.gone).map(u=>u.p),pp=g.ppl.filter(p=>!busyP.includes(p));
   const pat=g.D.pat*(1+g.P.pat)*(0.9+Math.random()*0.25);
   g.cust.push({id:++g.uid,seat:pick(free),p:pick(pp.length?pp:g.ppl),c:src.c,l:src.l,pat,age:0,gone:false,el:null});svRenderCust();SFX("spawn");}
-function svLoop(now){const g=SVG_;if(!g||g.over)return;const dt=Math.min(250,now-g.last);g.last=now;
+function svLoop(){const g=SVG_;if(!g||g.over)return;const now=performance.now();const dt=Math.max(0,Math.min(250,now-g.last));g.last=now;
   if(!g.paused){g.left-=dt;
     g.nextSpawn-=dt;const live=g.cust.filter(u=>!u.gone).length;if(g.nextSpawn<=0||live===0&&g.nextSpawn>500){svSpawn();g.nextSpawn=g.D.spawn*(0.75+Math.random()*0.5);}
     g.cust.forEach(u=>{if(u.gone)return;u.age+=dt;if(u.age>=u.pat)svLeave(u,false);});
