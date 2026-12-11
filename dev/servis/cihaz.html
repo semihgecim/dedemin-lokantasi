@@ -10,5 +10,5 @@ if(q.has("seed")){const b=Array(63).fill(null);b[58]={g:"f"};b[59]={g:"s"};b[60]
  history.replaceState(null,"",location.pathname+(q.get("v")?"?v="+q.get("v"):""));}
 const W=+(q.get("w")||0);
 const devs=W?[[W,+(q.get("h")||844),"Özel"]]:[[390,844,"iPhone 15 (390×844)"],[412,915,"Android (412×915)"]];
-document.write(devs.map(([w,h,n])=>`<figure><figcaption>${n}</figcaption><iframe src="../../index.html?onizleme" width="${w}" height="${h}"></iframe></figure>`).join(""));
+document.write(devs.map(([w,h,n])=>`<figure><figcaption>${n}</figcaption><iframe src="../../index.html?onizleme${q.has("oto")?"&oto":""}" width="${w}" height="${h}"></iframe></figure>`).join(""));
 </script></body></html>

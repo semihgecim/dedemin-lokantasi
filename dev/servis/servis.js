@@ -113,7 +113,7 @@ function svScene(id){const k=renoN();const f=`brightness(${(.78+k*.03).toFixed(2
 const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1200,burn:0,spawn:4300,seats:3,mult:1,d:"90 sn · sakin tempo"},
   orta:{n:"Orta",t:75,pat:17000,heat:1900,burn:7000,spawn:3200,seats:4,mult:1.4,d:"75 sn · tabak yanabilir · ₺ ×1,4"},
   usta:{n:"Usta",t:60,pat:12000,heat:2400,burn:4200,spawn:2400,seats:5,mult:1.8,d:"60 sn · hızlı ve yakıcı · ₺ ×1,8"}};
-const SV_SEATS=[[505,470],[895,492],[528,628],[712,470],[742,672]];
+const SV_SEATS=[[430,560],[690,500],[950,560],[560,770],[840,780]];
 let SVG_=null; // çalışan oyun
 const svEl=()=>$("svc");
 function svOpen(html){let el=svEl();if(!el){el=document.createElement("div");el.id="svc";document.body.appendChild(el);}el.innerHTML=`<div class="svin">${html}</div>`;el.hidden=false;document.body.style.overflow="hidden";return el;}
@@ -178,7 +178,7 @@ function svSpawn(){const g=SVG_;const used=g.cust.filter(u=>!u.gone).map(u=>u.se
   const busyP=g.cust.filter(u=>!u.gone).map(u=>u.p),pp=g.ppl.filter(p=>!busyP.includes(p));
   const pat=g.D.pat*(1+g.P.pat)*(0.9+Math.random()*0.25);
   g.cust.push({id:++g.uid,seat:pick(free),p:pick(pp.length?pp:g.ppl),c:src.c,l:src.l,pat,age:0,gone:false,el:null});svRenderCust();SFX("spawn");}
-function svLoop(now){const g=SVG_;if(!g||g.over)return;const dt=Math.min(100,now-g.last);g.last=now;
+function svLoop(now){const g=SVG_;if(!g||g.over)return;const dt=Math.min(250,now-g.last);g.last=now;
   if(!g.paused){g.left-=dt;
     g.nextSpawn-=dt;const live=g.cust.filter(u=>!u.gone).length;if(g.nextSpawn<=0||live===0&&g.nextSpawn>500){svSpawn();g.nextSpawn=g.D.spawn*(0.75+Math.random()*0.5);}
     g.cust.forEach(u=>{if(u.gone)return;u.age+=dt;if(u.age>=u.pat)svLeave(u,false);});
@@ -271,6 +271,10 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=
     b.onclick=()=>{if(sel>-1&&S.board[sel]){tzPut(sel);return;}openLokHub();};}
   if(SV_PREVIEW&&!document.querySelector(".svprev")){const r=document.createElement("div");r.className="svprev";r.textContent="ÖNİZLEME";document.body.appendChild(r);}
   renderSvc();
+  if(SV_PREVIEW&&/[?&]oto\b/.test(location.search))setInterval(()=>{const g=SVG_;if(!g||g.over||g.paused)return; // önizleme: kendi kendine oynayan gösterim
+    const live=g.cust.filter(u=>!u.gone);const u=live.find(u=>g.burn.some(b=>b&&!b.burnt&&b.t>=g.D.heat&&b.c===u.c&&b.l===u.l));if(u){svTapCust(u);return;}
+    if(g.burn.some(b=>!b))for(const w of live){const on=g.burn.filter(b=>b&&!b.burnt&&b.c===w.c&&b.l===w.l).length;const need=live.filter(v=>v.c===w.c&&v.l===w.l).length;if(on>=need)continue;
+      const k=g.stock.findIndex(x=>x.c===w.c&&x.l===w.l&&x.n>0);if(k>-1){svTapStock(k);return;}}},700);
   let quiet=0;
   setInterval(()=>{try{renderSvc();const calm=VIEW==="home"&&$("sheet").hidden&&$("dlg").hidden&&!SVG_&&$("tutTip").hidden&&!document.querySelector(".celeb:not([hidden])");quiet=calm?quiet+1:0;
     if(quiet>=2&&svUnlocked()&&!MG().pg.includes("acilis")&&seen(S.chapter)){quiet=0;openKasa(KASA[0],()=>{giftTz();toast("Dede tezgâhta sana birkaç tabak bırakmış. Lokanta düğmesine bas!");renderSvc();});}}catch(e){}},2500);
