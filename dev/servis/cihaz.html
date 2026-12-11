@@ -6,7 +6,10 @@ const q=new URLSearchParams(location.search);
 if(q.has("seed")){const b=Array(63).fill(null);b[58]={g:"f"};b[59]={g:"s"};b[60]={g:"b"};
  [[20,"f",3],[21,"f",3],[22,"s",3],[27,"b",3],[28,"f",4],[29,"s",2],[34,"b",2],[35,"b",2]].forEach(([i,c,l])=>b[i]={c,l});
  const today=(()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();})();
- localStorage.clear();localStorage.setItem("dedemin-lokantasi.v3",JSON.stringify({chapter:1,restored:3,tdone:0,stars:60,energy:100,eAt:Date.now(),seenIntro:true,v5seen:1,board:b,orders:[null,null,null],found:{},served:20,gold:5,coins:0,ecoV:2,tut:99}));
+ const st={chapter:1,restored:3,tdone:0,stars:60,energy:100,eAt:Date.now(),seenIntro:true,v5seen:1,board:b,orders:[null,null,null],found:{},served:20,gold:5,coins:0,ecoV:2,tut:99};
+ if(q.get("seed")==="2"){Object.assign(st,{daily:{d:today,streak:1},let:{n:1,d:today}});
+  st.mg={v:1,lira:260,liraTot:900,tz:[{c:"f",l:3,n:4},{c:"s",l:3,n:4},{c:"b",l:3,n:4},{c:"f",l:4,n:3},{c:"s",l:4,n:2},{c:"b",l:4,n:3}],reno:{isik:1,fener:1,semaver:1,pencere:1},best:{},plays:4,pg:["acilis","ilk","reno1","semaver","reno4"],diff:"kolay",gift:1};}
+ localStorage.clear();localStorage.setItem("dedemin-lokantasi.v3",JSON.stringify(st));
  history.replaceState(null,"",location.pathname+(q.get("v")?"?v="+q.get("v"):""));}
 const W=+(q.get("w")||0);
 const devs=W?[[W,+(q.get("h")||844),"Özel"]]:[[390,844,"iPhone 15 (390×844)"],[412,915,"Android (412×915)"]];
