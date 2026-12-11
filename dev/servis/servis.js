@@ -113,7 +113,7 @@ function svScene(id){const k=renoN();const f=`brightness(${(.78+k*.03).toFixed(2
 const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1200,burn:0,spawn:4300,seats:3,mult:1,d:"90 sn · sakin tempo"},
   orta:{n:"Orta",t:75,pat:17000,heat:1900,burn:7000,spawn:3200,seats:4,mult:1.4,d:"75 sn · tabak yanabilir · ₺ ×1,4"},
   usta:{n:"Usta",t:60,pat:12000,heat:2400,burn:4200,spawn:2400,seats:5,mult:1.8,d:"60 sn · hızlı ve yakıcı · ₺ ×1,8"}};
-const SV_SEATS=[[430,560],[690,500],[950,560],[560,770],[840,780]];
+const SV_SEATS=[[400,560],[640,490],[860,560],[520,770],[780,780]];
 let SVG_=null; // çalışan oyun
 const svEl=()=>$("svc");
 function svOpen(html){let el=svEl();if(!el){el=document.createElement("div");el.id="svc";document.body.appendChild(el);}el.innerHTML=`<div class="svin">${html}</div>`;el.hidden=false;document.body.style.overflow="hidden";return el;}
@@ -194,8 +194,13 @@ function svTick(){const g=SVG_;const T=$("svT");if(!T)return;const f=Math.max(0,
     if(!rd){el.style.setProperty("--p",(b.t/g.D.heat*100).toFixed(0)+"%");}
     else if(g.D.burn){const h=(b.t-g.D.heat)/g.D.burn;el.classList.toggle("hot",h>.6);el.style.setProperty("--p",(h*100).toFixed(0)+"%");}
     if(rd&&!el.classList.contains("ready")){el.classList.add("ready");el.querySelector(".tag")||el.insertAdjacentHTML("beforeend",`<span class="tag">Hazır!</span>`);SFX("spawn");}});}
+/* Sahne "slice" ile kırpılınca müşteriyi resimdeki aynı noktaya koy */
+function svPlace(el,sc){const w=sc.clientWidth,h=sc.clientHeight;if(!w||!h){el.style.left=(el.dataset.x/12)+"%";el.style.top=(el.dataset.y/9)+"%";return;}
+  const k=Math.max(w/1200,h/900),ox=(w-1200*k)/2,oy=(h-900*k)/2;el.style.left=(ox+el.dataset.x*k)+"px";el.style.top=(oy+el.dataset.y*k)+"px";el.style.width=(150*k)+"px";}
+function svReplace(){const sc=$("svPlay");if(sc)sc.querySelectorAll(".cu").forEach(el=>svPlace(el,sc));}
+addEventListener("resize",svReplace);
 function svRenderCust(){const g=SVG_,sc=$("svPlay");if(!sc)return;
-  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in";el.style.left=(x/12)+"%";el.style.top=(y/9)+"%";
+  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in";el.dataset.x=x;el.dataset.y=y;svPlace(el,sc);
     el.innerHTML=`<div class="ring"></div><div class="face">${P.img?`<img src="${P.img}" alt="">`:`<b>${P.init||"?"}</b>`}</div><div class="bub">${dishArt(u)}</div>`;
     el.onclick=()=>svTapCust(u);sc.appendChild(el);u.el=el;});}
 function svLeave(u,ok){u.gone=true;const g=SVG_;if(!ok){g.missed++;g.combo=0;if(u.el){u.el.insertAdjacentHTML("beforeend",`<span class="mood">😠</span>`);svPopAt(u.el,"Gitti!");}SFX("no");}
