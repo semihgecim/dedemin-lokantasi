@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Cihaz önizleme · Dedemin Lokantası</title>
+<style>body{margin:0;background:#222;color:#eee;font:14px system-ui;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:14px}
+figure{margin:0;text-align:center}figcaption{margin-bottom:6px}iframe{border:0;border-radius:28px;background:#000;box-shadow:0 0 0 8px #111,0 10px 30px #000}</style></head><body>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.has("seed")){const b=Array(63).fill(null);b[58]={g:"f"};b[59]={g:"s"};b[60]={g:"b"};
+ [[20,"f",3],[21,"f",3],[22,"s",3],[27,"b",3],[28,"f",4],[29,"s",2],[34,"b",2],[35,"b",2]].forEach(([i,c,l])=>b[i]={c,l});
+ const today=(()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();})();
+ localStorage.clear();localStorage.setItem("dedemin-lokantasi.v3",JSON.stringify({chapter:1,restored:3,tdone:0,stars:60,energy:100,eAt:Date.now(),seenIntro:true,v5seen:1,board:b,orders:[null,null,null],found:{},served:20,gold:5,coins:0,ecoV:2,tut:99}));
+ history.replaceState(null,"",location.pathname+(q.get("v")?"?v="+q.get("v"):""));}
+const W=+(q.get("w")||0);
+const devs=W?[[W,+(q.get("h")||844),"Özel"]]:[[390,844,"iPhone 15 (390×844)"],[412,915,"Android (412×915)"]];
+document.write(devs.map(([w,h,n])=>`<figure><figcaption>${n}</figcaption><iframe src="../../index.html?onizleme" width="${w}" height="${h}"></iframe></figure>`).join(""));
+</script></body></html>
