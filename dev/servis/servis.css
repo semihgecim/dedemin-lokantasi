@@ -151,4 +151,4 @@
 .svin.play .tray{justify-content:safe center}
 .svin.play .stk{width:clamp(64px,18vw,82px)}
 .svin.play .svtip{margin:10px 6px}
-.svin.play .svscene{flex:1 0 auto;max-height:min(calc(100vw - 20px),440px)}
+.svin.play .svscene{flex:1 0 auto;max-height:min(calc((100vw - 20px)*1.2),470px)}

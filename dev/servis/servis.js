@@ -113,7 +113,7 @@ function svScene(id){const k=renoN();const f=`brightness(${(.78+k*.03).toFixed(2
 const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1200,burn:0,spawn:4300,seats:3,mult:1,d:"90 sn · sakin tempo"},
   orta:{n:"Orta",t:75,pat:17000,heat:1900,burn:7000,spawn:3200,seats:4,mult:1.4,d:"75 sn · tabak yanabilir · ₺ ×1,4"},
   usta:{n:"Usta",t:60,pat:12000,heat:2400,burn:4200,spawn:2400,seats:5,mult:1.8,d:"60 sn · hızlı ve yakıcı · ₺ ×1,8"}};
-const SV_SEATS=[[400,560],[640,490],[860,560],[520,770],[780,780]];
+const SV_SEATS=[[400,560],[630,490],[840,580],[500,770],[760,790]];
 let SVG_=null; // çalışan oyun
 const svEl=()=>$("svc");
 function svOpen(html){let el=svEl();if(!el){el=document.createElement("div");el.id="svc";document.body.appendChild(el);}el.innerHTML=`<div class="svin">${html}</div>`;el.hidden=false;document.body.style.overflow="hidden";return el;}
