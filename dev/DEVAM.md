@@ -85,3 +85,11 @@ Araçlar: scratchpad/obj/ (kopyası dev/sahneler/obj/):
  - device_stage_files ile çek, fetch.sh TAG after.jpg → hizalar, cmp_TAG.jpg kontrol (temizde eşya kaldıysa ikinci geçiş).
  - pack.py spec.json onceX.jpg cleanX.jpg → inject_obj.py N a|c obj_ID.json (bölüm 3-20); bölüm 1-2 inject_keys.py
  - build_site.py, night/mig.js (zorunlu), obj/shot.js N '[[r,td],...]', obj/run_chN.js, sonra git push.
+
+## 11 Aralık 2026 · Servis saati (dal: servis-saati)
+- Kaynak: `dev/servis/servis.js` + `servis.css`, `inject.py` ile ana HTML'nin IIFE'sine gömülür. Derleme: `bash dev/servis/yap.sh` (inject → /home/claude/dedemin-lokantasi.html kopyası → build_site.py → test/sv_test.js).
+- Döngü: tahtada 2. seviye+ yemek → Tezgâh (S.mg.tz) → 60–90 sn servis mini oyunu (Kolay/Orta/Usta) → lira (S.mg.lira) → 8 lokanta yenilemesi (RENO) + 6 kasa defteri sayfası (KASA, mektup tarzı).
+- Kayıt: her şey `S.mg` altında; eski alanlara dokunulmaz, bozuk mg temizlenir. Bulut tablosu değişmedi (data jsonb), migration yok.
+- Ödül motoru: `REWARDS.register(id,{...})` ile yeni mini oyunlar aynı lira/perk/ödül hattına bağlanır.
+- Önizleme: githack/statically/localhost ya da `?onizleme` → bulut kaydı kapalı, ÖNİZLEME şeridi ve test düğmeleri. `dev/servis/cihaz.html?seed=2&oto=1` iPhone/Android yan yana + otomatik oynayan bot.
+- Resimler: `dev/gemini/servis-saati.md` (8 yenileme + 8 arayüz parçası). Gelince RENOIMG'e eklenecek.
