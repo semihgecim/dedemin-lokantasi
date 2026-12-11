@@ -3218,7 +3218,7 @@ function svScene(id){const k=renoN();const f=`brightness(${(.78+k*.03).toFixed(2
 const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1200,burn:0,spawn:4300,seats:3,mult:1,d:"90 sn · sakin tempo"},
   orta:{n:"Orta",t:75,pat:17000,heat:1900,burn:7000,spawn:3200,seats:4,mult:1.4,d:"75 sn · tabak yanabilir · ₺ ×1,4"},
   usta:{n:"Usta",t:60,pat:12000,heat:2400,burn:4200,spawn:2400,seats:5,mult:1.8,d:"60 sn · hızlı ve yakıcı · ₺ ×1,8"}};
-const SV_SEATS=[[400,560],[630,490],[840,580],[500,770],[760,790]];
+const SV_SEATS=[[350,560],[600,470],[900,560],[500,770],[720,810]];
 let SVG_=null; // çalışan oyun
 const svEl=()=>$("svc");
 function svOpen(html){let el=svEl();if(!el){el=document.createElement("div");el.id="svc";document.body.appendChild(el);}el.innerHTML=`<div class="svin">${html}</div>`;el.hidden=false;document.body.style.overflow="hidden";return el;}
@@ -3305,7 +3305,7 @@ function svPlace(el,sc){const w=sc.clientWidth,h=sc.clientHeight;if(!w||!h){el.s
 function svReplace(){const sc=$("svPlay");if(sc)sc.querySelectorAll(".cu").forEach(el=>svPlace(el,sc));}
 addEventListener("resize",svReplace);
 function svRenderCust(){const g=SVG_,sc=$("svPlay");if(!sc)return;
-  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in"+(x>700?" sol":"");el.dataset.x=x;el.dataset.y=y;svPlace(el,sc);
+  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in"+(x>800?" sol":"");el.dataset.x=x;el.dataset.y=y;svPlace(el,sc);
     el.innerHTML=`<div class="ring"></div><div class="face">${P.img?`<img src="${P.img}" alt="">`:`<b>${P.init||"?"}</b>`}</div><div class="bub">${dishArt(u)}</div>`;
     el.onclick=()=>svTapCust(u);sc.appendChild(el);u.el=el;});}
 function svLeave(u,ok){u.gone=true;const g=SVG_;if(!ok){g.missed++;g.combo=0;if(u.el){u.el.insertAdjacentHTML("beforeend",`<span class="mood">😠</span>`);svPopAt(u.el,"Gitti!");}SFX("no");}
