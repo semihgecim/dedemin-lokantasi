@@ -200,7 +200,7 @@ function svPlace(el,sc){const w=sc.clientWidth,h=sc.clientHeight;if(!w||!h){el.s
 function svReplace(){const sc=$("svPlay");if(sc)sc.querySelectorAll(".cu").forEach(el=>svPlace(el,sc));}
 addEventListener("resize",svReplace);
 function svRenderCust(){const g=SVG_,sc=$("svPlay");if(!sc)return;
-  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in";el.dataset.x=x;el.dataset.y=y;svPlace(el,sc);
+  g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in"+(x>700?" sol":"");el.dataset.x=x;el.dataset.y=y;svPlace(el,sc);
     el.innerHTML=`<div class="ring"></div><div class="face">${P.img?`<img src="${P.img}" alt="">`:`<b>${P.init||"?"}</b>`}</div><div class="bub">${dishArt(u)}</div>`;
     el.onclick=()=>svTapCust(u);sc.appendChild(el);u.el=el;});}
 function svLeave(u,ok){u.gone=true;const g=SVG_;if(!ok){g.missed++;g.combo=0;if(u.el){u.el.insertAdjacentHTML("beforeend",`<span class="mood">😠</span>`);svPopAt(u.el,"Gitti!");}SFX("no");}

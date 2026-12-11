@@ -52,6 +52,9 @@
 .cu .face b{display:grid;place-items:center;height:100%;font:800 1rem var(--display);color:#3b2414}
 .cu .bub{position:absolute;left:62%;bottom:62%;width:86%;aspect-ratio:1;border-radius:50%;background:#fffaf0;box-shadow:0 4px 10px rgba(0,0,0,.45);display:grid;place-items:center;padding:12%;box-sizing:border-box}
 .cu .bub:after{content:"";position:absolute;bottom:-3px;left:6%;border:7px solid transparent;border-top-color:#fffaf0;border-bottom:0;transform:rotate(28deg)}
+.cu.sol .bub{left:auto;right:62%}
+.cu.sol .bub:after{left:auto;right:6%;transform:rotate(-28deg)}
+.cu.sol .mood{left:auto;right:-14%}
 .cu .bub img,.cu .bub svg{width:100%;height:100%;object-fit:contain;display:block}
 .cu.want .bub{animation:svWant .7s ease-in-out infinite alternate;box-shadow:0 0 0 3px #ffd166,0 4px 14px rgba(255,200,80,.7)}
 @keyframes svWant{to{transform:translateX(-50%) scale(1.1)}}
