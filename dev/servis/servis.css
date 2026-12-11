@@ -142,5 +142,5 @@
 .svpause>div{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:220px;text-align:center}
 .svtest{margin-top:10px;font:600 .72rem var(--body);color:#c9a978}
 .svtest button{margin:3px}
-.svprev{position:fixed;right:-34px;top:14px;z-index:99;transform:rotate(40deg);background:#c0392b;color:#fff;font:800 .62rem var(--display);padding:3px 40px;letter-spacing:.1em;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.svprev{position:fixed;left:-30px;bottom:18px;z-index:99;transform:rotate(45deg);background:#c0392b;color:#fff;font:800 .56rem var(--display);padding:2px 34px;letter-spacing:.1em;pointer-events:none;opacity:.85;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.twk,.steam,.flame,.beam,.mote,.glint,.cu.want .bub,.brn.on .fire{animation:none!important}}

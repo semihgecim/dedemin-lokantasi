@@ -49,12 +49,12 @@ const KASA_REQ={acilis:()=>svUnlocked(),ilk:()=>MG().plays>=1,reno1:()=>renoN()>
 const kasaNext=()=>{const m=MG();return KASA.find(p=>!m.pg.includes(p.k)&&KASA_REQ[p.k]());};
 const kasaHint=()=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k));if(!p)return "";
   return {acilis:"",ilk:"İlk servisten sonra defterde yeni bir sayfa açılacak.",reno1:"Lokantada ilk yenilemeyi yapınca bir sayfa daha çıkacak.",semaver:"Semaveri parlatınca dibinde bir şey bulabilirsin.",reno4:"Dört yenilemeden sonra yeni sayfa.",son:"Bütün yenilemeler bitince küçük çekmece açılacak."}[p.k]||"";};
-function openKasa(p,after){const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
-  if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
-  save();
+function openKasa(p,after){const m=MG();
   $("paper").innerHTML=`<div class="phead"><img src="${FACES.dede}" alt=""><div><div class="date">${p.d}</div><div class="pwho">${p.t}</div></div></div><div class="hand">${dedeFix(p.h)}</div>
    ${p.k==="son"?`<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}<div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
-  $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{$("sheet").hidden=true;renderSvc();if(after)after();};}
+  $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
+    if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
+    save();$("sheet").hidden=true;renderTop();renderSvc();if(after)after();};}
 function openKasaList(){const m=MG();
   $("paper").innerHTML=`<h3>Kasa defteri</h3><div class="note">Lokantanın eski kasasından çıkan defter. ${m.pg.length}/${KASA.length} sayfa okundu.</div>
    <div class="pages">${KASA.map(p=>m.pg.includes(p.k)?`<button type="button" data-k="${p.k}">${p.t}<span>${p.d}</span></button>`:`<button type="button" class="locked" disabled>Açılmamış sayfa<span>Sırası gelince</span></button>`).join("")}</div>
@@ -271,6 +271,8 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=
     b.onclick=()=>{if(sel>-1&&S.board[sel]){tzPut(sel);return;}openLokHub();};}
   if(SV_PREVIEW&&!document.querySelector(".svprev")){const r=document.createElement("div");r.className="svprev";r.textContent="ÖNİZLEME";document.body.appendChild(r);}
   renderSvc();
-  setInterval(()=>{try{renderSvc();if(VIEW==="home"&&$("sheet").hidden&&$("dlg").hidden&&!SVG_&&svUnlocked()&&!MG().pg.includes("acilis")&&seen(S.chapter)&&$("tutTip").hidden){openKasa(KASA[0],()=>{giftTz();toast("Dede tezgâhta sana birkaç tabak bırakmış. Lokanta düğmesine bas!");renderSvc();});}}catch(e){}},2500);
+  let quiet=0;
+  setInterval(()=>{try{renderSvc();const calm=VIEW==="home"&&$("sheet").hidden&&$("dlg").hidden&&!SVG_&&$("tutTip").hidden&&!document.querySelector(".celeb:not([hidden])");quiet=calm?quiet+1:0;
+    if(quiet>=2&&svUnlocked()&&!MG().pg.includes("acilis")&&seen(S.chapter)){quiet=0;openKasa(KASA[0],()=>{giftTz();toast("Dede tezgâhta sana birkaç tabak bırakmış. Lokanta düğmesine bas!");renderSvc();});}}catch(e){}},2500);
 })();
 if(window.__FAST)window.__SV={MG,tzPut,svStart,svEnd,openLokHub,svTapStock,svTapBurner,svTapCust,svSpawn,REWARDS,RENO,KASA,get G(){return SVG_;},get S(){return S;},renderSvc,svClose,openKasa};
