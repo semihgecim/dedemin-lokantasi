@@ -93,3 +93,11 @@ Araçlar: scratchpad/obj/ (kopyası dev/sahneler/obj/):
 - Ödül motoru: `REWARDS.register(id,{...})` ile yeni mini oyunlar aynı lira/perk/ödül hattına bağlanır.
 - Önizleme: githack/statically/localhost ya da `?onizleme` → bulut kaydı kapalı, ÖNİZLEME şeridi ve test düğmeleri. `dev/servis/cihaz.html?seed=2&oto=1` iPhone/Android yan yana + otomatik oynayan bot.
 - Resimler: `dev/gemini/servis-saati.md` (8 yenileme + 8 arayüz parçası). Gelince RENOIMG'e eklenecek.
+
+## 15 Aralık 2026 · Servis saati 2. tur (dal: servis-saati)
+- Para dengesi: SV_DIFF mult Kolay 1.15 / Orta 1.6 / Usta 2.3, SV_ECO {base 2, lv 1.6, quick .5, combo 4}. Ölçüm aracı: `dev/servis/test/denge.js` (jsdom, sanal saat, tohumlu rastgele; 10'ar oyun). Ortalama oyuncu, normal tezgâh: 8 yenileme (5.260 lira) Kolay ~19.5, Orta ~16.9, Usta ~13.6 servis.
+- Yerleşim: svLayout yüz ve balonu 360/390/412 px'te ekran içinde tutar; fenerler `.svscene .fx{z-index:1}` ile misafirlerin altında.
+- Bulunabilirlik: düğme adı "Servis saati"; parmak ipucu yalnızca hiç oynamamış oyuncuya bir kez (S.mg.tipPill); ilk serviste 3 adım rehberi (S.mg.rehber).
+- Görünüm: krem/sıcak tema, pirinç fenerler (svlg gradyanı).
+- Önizleme tohumları: `cihaz.html?seed=3` ilk kez oynayan, `seed=2` dönen oyuncu.
+- Gemini resimleri (Semih'in Chrome'u, kendi hesabı): üretilenler oyuna EKLENMEDİ, onay bekliyor. Dosyalar repo dışında: /mnt/project-files/gemini-servis-saati/ (reno1-8, arayuz1-6). Eksik: arayuz7-cekmece, arayuz8-kumsaati. Yenileme resimleri tek sohbette, bos.jpg'den; kayma kontrolü kenar korelasyonu ile (hepsi dx=0 dy=0).
