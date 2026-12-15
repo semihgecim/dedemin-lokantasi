@@ -16,7 +16,8 @@ const ok=(c,m)=>{if(!c){console.log("FAIL:",m);process.exitCode=1;}else console.
   let w=boot(old);await new Promise(r=>setTimeout(r,300));
   ok(!w.__errs.length,"eski kayıt hatasız açıldı "+w.__errs.join("|"));
   const S=w.__SV.S;ok(S.chapter===2&&S.restored===4,"ilerleme korundu (bölüm 2, seviye 4)");
-  ok(w.document.getElementById("svPill")&&!w.document.getElementById("svPill").hidden,"Lokanta düğmesi görünüyor");
+  ok(w.document.getElementById("svPill")&&!w.document.getElementById("svPill").hidden,"Servis saati düğmesi görünüyor");
+  ok(/Servis saati/.test(w.document.getElementById("svPill").textContent),"düğmenin adı Servis saati");
   ok(w.document.getElementById("tzBtn")&&!w.document.getElementById("tzBtn").hidden,"Tezgâh düğmesi görünüyor");
   // 2) tezgâha koy
   const i=S.board.findIndex(x=>x&&x.c==="k"&&x.l===3);ok(i>-1,"tahtada 3. seviye yemek var");
@@ -24,10 +25,12 @@ const ok=(c,m)=>{if(!c){console.log("FAIL:",m);process.exitCode=1;}else console.
   const g1=S.board.findIndex(x=>x&&x.g);ok(w.__SV.tzPut(g1)===false&&S.board[g1],"üreteç tezgâha girmez");
   // 3) servis oyunu (kolay) — elle oyna
   const lira0=w.__SV.MG().lira;w.__SV.svStart("kolay");let G=w.__SV.G;ok(G&&G.stock.length,"oyun başladı");
+  ok(G.guide&&w.document.getElementById("svSteps"),"ilk serviste 3 adım gösteriliyor");
   w.__SV.svSpawn();ok(G.cust.length>=1,"misafir geldi");
   w.__SV.svTapStock(0);ok(G.burn[0]&&G.burn[0].c==="k","tabak ocakta");
   G.burn[0].t=99999;G.D=Object.assign({},G.D,{burn:0});const u=G.cust.find(x=>!x.gone);
   w.__SV.svTapCust(u);ok(G.served===1&&G.lira>0,"servis yapıldı, lira: "+G.lira.toFixed(1));
+  ok(!G.guide&&w.__SV.MG().rehber===1,"ilk servisten sonra 3 adım bitti, bir daha çıkmaz");
   w.__SV.svEnd(false);const m=w.__SV.MG();ok(m.lira>lira0&&m.plays===1,"lira kasaya girdi: "+m.lira);
   ok(m.tz.reduce((a,x)=>a+x.n,0)===2,"kalan 2 porsiyon tezgâha döndü");
   // 4) yenileme + kayıt
