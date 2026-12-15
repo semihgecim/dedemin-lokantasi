@@ -83,7 +83,7 @@ function renderSvc(){
   if(on)svCoach();
 }
 // özellik açıldıktan sonra ana ekranda bir kez: düğmeyi parmakla gösteren kısa ipucu (m.tipPill)
-function svCoach(){const m=MG(),p=$("svPill");if(!p||p.hidden||m.tipPill||!m.pg.includes("acilis"))return;
+function svCoach(){const m=MG(),p=$("svPill");if(!p||p.hidden||m.tipPill||m.plays||!m.pg.includes("acilis"))return;
   if(VIEW!=="home"||SVG_||(svEl()&&!svEl().hidden)||!$("sheet").hidden||!$("dlg").hidden||($("tutTip")&&!$("tutTip").hidden)||document.querySelector(".celeb:not([hidden])"))return;
   m.tipPill=1;save();
   const c=document.createElement("div");c.className="svcoach";c.setAttribute("role","note");

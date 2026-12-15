@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.__BUILD="1797365276";</script>
+<script>window.__BUILD="1797365380";</script>
 <title>Dedemin Lokantası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Caveat:wght@600&display=swap">
@@ -3204,7 +3204,7 @@ function renderSvc(){
   if(on)svCoach();
 }
 // özellik açıldıktan sonra ana ekranda bir kez: düğmeyi parmakla gösteren kısa ipucu (m.tipPill)
-function svCoach(){const m=MG(),p=$("svPill");if(!p||p.hidden||m.tipPill||!m.pg.includes("acilis"))return;
+function svCoach(){const m=MG(),p=$("svPill");if(!p||p.hidden||m.tipPill||m.plays||!m.pg.includes("acilis"))return;
   if(VIEW!=="home"||SVG_||(svEl()&&!svEl().hidden)||!$("sheet").hidden||!$("dlg").hidden||($("tutTip")&&!$("tutTip").hidden)||document.querySelector(".celeb:not([hidden])"))return;
   m.tipPill=1;save();
   const c=document.createElement("div");c.className="svcoach";c.setAttribute("role","note");
