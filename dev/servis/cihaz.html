@@ -9,6 +9,8 @@ if(q.has("seed")){const b=Array(63).fill(null);b[58]={g:"f"};b[59]={g:"s"};b[60]
  const st={chapter:1,restored:3,tdone:0,stars:60,energy:100,eAt:Date.now(),seenIntro:true,v5seen:1,board:b,orders:[null,null,null],found:{},served:20,gold:5,coins:0,ecoV:2,tut:99};
  if(q.get("seed")==="2"){Object.assign(st,{daily:{d:today,streak:1},let:{n:1,d:today}});
   st.mg={v:1,lira:260,liraTot:900,tz:[{c:"f",l:3,n:4},{c:"s",l:3,n:4},{c:"b",l:3,n:4},{c:"f",l:4,n:3},{c:"s",l:4,n:2},{c:"b",l:4,n:3}],reno:{isik:1,fener:1,semaver:1,pencere:1},best:{},plays:4,pg:["acilis","ilk","reno1","semaver","reno4"],diff:"kolay",gift:1};}
+ if(q.get("seed")==="3"){Object.assign(st,{daily:{d:today,streak:1},let:{n:1,d:today}}); // ilk kez açan oyuncu: ipucu ve 3 adım görünür
+  st.mg={v:1,lira:0,liraTot:0,tz:[{c:"f",l:3,n:3},{c:"s",l:3,n:3},{c:"b",l:2,n:2}],reno:{},best:{},plays:0,pg:["acilis"],diff:"kolay",gift:1};}
  localStorage.clear();localStorage.setItem("dedemin-lokantasi.v3",JSON.stringify(st));
  history.replaceState(null,"",location.pathname+(q.get("v")?"?v="+q.get("v"):""));}
 const W=+(q.get("w")||0);
