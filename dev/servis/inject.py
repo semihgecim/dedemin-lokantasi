@@ -4,6 +4,7 @@ R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC=os.path.join(R,"dev","dedemin-lokantasi.html")
 h=open(SRC,encoding="utf8").read()
 js=open(os.path.join(R,"dev","servis","servis.js"),encoding="utf8").read()
+js+="\n"+open(os.path.join(R,"dev","servis","gunun.js"),encoding="utf8").read()  # günün servisi + haftalık yarış
 css=open(os.path.join(R,"dev","servis","servis.css"),encoding="utf8").read()
 B,E="/* SERVIS-SAATI:BEGIN */","/* SERVIS-SAATI:END */"
 def jl(f):

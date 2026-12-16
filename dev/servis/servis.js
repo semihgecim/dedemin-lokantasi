@@ -7,7 +7,7 @@ function MG(){
   if(!Number.isFinite(m.lira))m.lira=0;if(!Number.isFinite(m.liraTot))m.liraTot=0;
   if(!Array.isArray(m.tz))m.tz=[];m.tz=m.tz.filter(x=>x&&CH[x.c]&&x.l>=2&&x.l<=CH[x.c].items.length&&x.n>0).map(x=>({c:x.c,l:x.l,n:Math.floor(x.n)}));
   if(!m.reno||typeof m.reno!=="object")m.reno={};if(!m.best||typeof m.best!=="object")m.best={};
-  if(!Number.isFinite(m.plays))m.plays=0;if(!Array.isArray(m.pg))m.pg=[];if(!m.diff)m.diff="kolay";return m;}
+  if(!Number.isFinite(m.plays))m.plays=0;if(!Array.isArray(m.pg))m.pg=[];if(!m.diff)m.diff="kolay";if(!m.rek||typeof m.rek!=="object"||Array.isArray(m.rek))m.rek={};for(const k in m.rek)if(!Number.isFinite(m.rek[k]))delete m.rek[k];return m;}
 
 // ---------- ödül motoru: oyunlar kaydolur, sonuç verir, motor ödülü hesaplar ve uygular
 const REWARDS={games:{},
@@ -159,6 +159,7 @@ function openLokHub(){if(!svUnlocked()){toast("Servis saati, Bursa dükkânında
   const tzH=m.tz.length?m.tz.map(x=>`<span class="stk" style="cursor:default;width:58px"><span class="pi">${dishArt(x)}</span><b>${x.n}</b><small>${nm(x.c,x.l)}</small></span>`).join(""):`<p style="margin:0">Tezgâh boş. Tahtada 2. seviye ve üstü yemekleri <b>Tezgâh</b> düğmesine sürükle ya da yemeğe dokunup Tezgâh'a bas. Yemek ne kadar ilerideyse o kadar porsiyon eder.</p>`;
   svOpen(`<div class="svtop"><h2>${(()=>{const n=DN();return n+"'"+trSuf(n,"in");})()} Lokantası</h2><span class="svlira">${LIRA} <span id="svLira">${m.lira}</span></span><button class="svx" type="button" id="svX" aria-label="Kapat">✕</button></div>
    ${svScene("svHubScene")}
+   ${gsCardHTML()}
    <div class="svcard"><h4>${SVICO("zil")||"🛎"} Servis saati</h4><p>Tezgâhtaki yemekleri ocakta ısıt, misafir soğumadan yetiştir. Kazandığın lira lokantayı yeniler.</p>
     <div class="diffs">${Object.entries(SV_DIFF).map(([k,v])=>`<button type="button" class="dif${k===D?" on":""}" data-d="${k}">${v.n}<small>${v.d}</small></button>`).join("")}</div>
     <div class="svlbl">Tezgâh · ${tzPortions()} porsiyon · ${m.tz.length}/${tzMax()} çeşit</div><div class="tray">${tzH}</div>
@@ -175,7 +176,7 @@ function openLokHub(){if(!svUnlocked()){toast("Servis saati, Bursa dükkânında
   svEl().querySelectorAll(".dif").forEach(b=>b.onclick=()=>{m.diff=b.dataset.d;save();SFX("page");openLokHub();});
   $("svStart").onclick=()=>svStart(m.diff);
   if($("svToBoard"))$("svToBoard").onclick=()=>{svClose();setView("board");};
-  $("svKasa").onclick=openKasaList;
+  $("svKasa").onclick=openKasaList;gsBind();
   const ex=(cost,R,t)=>{if(m.lira<cost){toast(`${cost} lira gerekli. Servis saatinde kazanılır.`);SFX("no");return;}m.lira-=cost;giveRew(R);SFX("claim");save();renderTop();toast(t);openLokHub();};
   $("svEx1").onclick=()=>ex(60,{e:15},"+15 ⚡ enerji");$("svEx2").onclick=()=>ex(200,{g:1},"+1 altın");
   svEl().querySelectorAll(".rn").forEach(b=>b.onclick=()=>{const r=RENO.find(x=>x.id===b.dataset.r);if(m.reno[r.id]){toast(`${r.n}: ${r.d}.`);return;}
@@ -185,15 +186,15 @@ function openLokHub(){if(!svUnlocked()){toast("Servis saati, Bursa dükkânında
   if(SV_PREVIEW){$("svT1").onclick=()=>{m.lira+=300;save();openLokHub();};$("svT2").onclick=()=>{(CHAINS[S.chapter]||[]).forEach(c=>{const l=Math.min(4,CH[c].items.length);let st=m.tz.find(y=>y.c===c&&y.l===l);if(!st){st={c,l,n:0};m.tz.push(st);}st.n+=l*2;});save();openLokHub();};$("svT3").onclick=()=>{m.reno={};m.pg=m.pg.filter(k=>k==="acilis"||k==="ilk");save();openLokHub();};}
 }
 
-function svStart(dk){const m=MG(),D=SV_DIFF[dk]||SV_DIFF.kolay,P=REWARDS.perks();if(!tzPortions())return;
-  const g={dk,D,P,stock:m.tz.map(x=>Object.assign({},x)),t0:0,left:D.t*1000,last:0,paused:false,over:false,
-    cust:[],burn:Array.from({length:2+P.burners},()=>null),hand:null,served:0,missed:0,tips:0,combo:0,bestCombo:0,lira:0,burnt:0,nextSpawn:600,ppl:svPeople(),seatN:Math.min(D.seats,3+P.seats),uid:0,guide:!m.rehber&&!m.liraTot};
+function svStart(dk,daily){const m=MG(),D=daily?daily.D:(SV_DIFF[dk]||SV_DIFF.kolay),P=daily?{tip:0,pat:0,seats:0,burners:0,tz:0,lira:0}:REWARDS.perks();if(!daily&&!tzPortions())return;
+  const g={dk,D,P,daily:daily||null,pts:0,el:0,cool:600,qi:0,stock:daily?daily.stock.map(x=>Object.assign({},x)):m.tz.map(x=>Object.assign({},x)),t0:0,left:D.t*1000,last:0,paused:false,over:false,
+    cust:[],burn:Array.from({length:daily?D.burners:2+P.burners},()=>null),hand:null,served:0,missed:0,tips:0,combo:0,bestCombo:0,lira:0,burnt:0,nextSpawn:600,ppl:svPeople(),seatN:daily?D.seats:Math.min(D.seats,3+P.seats),uid:0,guide:!daily&&!m.rehber&&!m.liraTot};
   SVG_=g;
-  svOpen(`<div class="svtop"><h2>Servis saati · ${D.n}</h2><span class="svlira">${LIRA} <span id="svRun">0</span></span><button class="svx" type="button" id="svP" aria-label="Mola">❚❚</button></div>
+  svOpen(`<div class="svtop"><h2>${daily?(daily.ranked?"Günün servisi":"Alıştırma")+" · "+daily.rule.n:"Servis saati · "+D.n}</h2><span class="svlira">${daily?"":LIRA+" "}<span id="svRun">0</span>${daily?" puan":""}</span><button class="svx" type="button" id="svP" aria-label="Mola">❚❚</button></div>
    <div class="svhud">${SVI("kum")?`<img class="svhg" src="${SVI("kum")}" alt="">`:""}<div class="svtime" id="svT"><i></i></div><span class="svsec" id="svS">${D.t}</span><span class="svcombo" id="svC"></span></div>
    ${svScene("svPlay")}
    ${g.guide?`<div class="svsteps" id="svSteps"><span data-s="1"><i>1</i>Tezgâhtan seç</span><span data-s="2"><i>2</i>Ocakta ısıt</span><span data-s="3"><i>3</i>Misafire ver</span></div>`:""}
-   <div class="svtip" id="svTip">Tezgâhtan bir tabağa dokun, ocakta ısınsın. Isınınca misafire dokun.</div>
+   <div class="svtip" id="svTip">${daily?daily.rule.d:"Tezgâhtan bir tabağa dokun, ocakta ısınsın. Isınınca misafire dokun."}</div>
    <div class="mutfak"><div class="svlbl">Ocak</div><div class="ocak" id="svO"></div>
    <div class="svhand" id="svH"></div>
    <div class="svlbl">Tezgâh</div><div class="tray" id="svTr"></div></div>
@@ -204,7 +205,7 @@ function svStart(dk){const m=MG(),D=SV_DIFF[dk]||SV_DIFF.kolay,P=REWARDS.perks()
 function svAvail(){const g=SVG_,c={};g.stock.forEach(x=>{if(x.n>0)c[x.c+x.l]=(c[x.c+x.l]||0)+x.n;});
   g.burn.forEach(b=>{if(b&&!b.burnt){const k=b.c+b.l;c[k]=(c[k]||0)+1;}});if(g.hand){const k=g.hand.c+g.hand.l;c[k]=(c[k]||0)+1;}
   g.cust.forEach(u=>{if(!u.gone){const k=u.c+u.l;c[k]=(c[k]||0)-1;}});return c;}
-function svSpawn(){const g=SVG_;const used=g.cust.filter(u=>!u.gone).map(u=>u.seat);const free=[];for(let s=0;s<g.seatN;s++)if(!used.includes(s))free.push(s);if(!free.length)return;
+function svSpawn(){const g=SVG_;if(g.daily)return gsSpawn();const used=g.cust.filter(u=>!u.gone).map(u=>u.seat);const free=[];for(let s=0;s<g.seatN;s++)if(!used.includes(s))free.push(s);if(!free.length)return;
   const av=svAvail(),keys=Object.keys(av).filter(k=>av[k]>0);if(!keys.length)return;
   const k=pick(keys),src=g.stock.find(x=>x.c+x.l===k)||g.burn.find(b=>b&&b.c+b.l===k)||g.hand;
   const busyP=g.cust.filter(u=>!u.gone).map(u=>u.p),pp=g.ppl.filter(p=>!busyP.includes(p));
@@ -212,7 +213,7 @@ function svSpawn(){const g=SVG_;const used=g.cust.filter(u=>!u.gone).map(u=>u.se
   g.cust.push({id:++g.uid,seat:pick(free),p:pick(pp.length?pp:g.ppl),c:src.c,l:src.l,pat,age:0,gone:false,el:null});svRenderCust();SFX("spawn");}
 function svLoop(){const g=SVG_;if(!g||g.over)return;const now=performance.now();const dt=Math.max(0,Math.min(250,now-g.last));g.last=now;
   if(!g.paused){g.left-=dt;
-    g.nextSpawn-=dt;const live=g.cust.filter(u=>!u.gone).length;if(g.nextSpawn<=0||live===0&&g.nextSpawn>500){svSpawn();g.nextSpawn=g.D.spawn*(0.75+Math.random()*0.5);}
+    if(g.daily){g.el+=dt;g.cool-=dt;gsTick();}else{g.nextSpawn-=dt;const live=g.cust.filter(u=>!u.gone).length;if(g.nextSpawn<=0||live===0&&g.nextSpawn>500){svSpawn();g.nextSpawn=g.D.spawn*(0.75+Math.random()*0.5);}}
     g.cust.forEach(u=>{if(u.gone)return;u.age+=dt;if(u.age>=u.pat)svLeave(u,false);});
     g.burn.forEach((b,i)=>{if(!b)return;b.t+=dt;if(b.burnt){if(b.t>900){g.burn[i]=null;svRenderBurners();}return;}if(g.D.burn&&b.t>=g.D.heat+g.D.burn){b.burnt=1;b.t=0;g.burnt++;g.combo=0;SFX("no");svPopAt($("svO").children[i],"Yandı!");svRenderBurners();}});
     const empty=!g.stock.some(x=>x.n>0)&&!g.burn.some(b=>b&&!b.burnt)&&!g.hand&&!g.cust.some(u=>!u.gone);
@@ -230,7 +231,7 @@ function svGuide(){const g=SVG_,box=svEl()&&svEl().querySelector(".svin"),F=$("s
   if(!tg){F.hidden=true;return;}const r=tg.getBoundingClientRect(),b=box.getBoundingClientRect();
   F.hidden=false;F.style.left=(r.left-b.left+r.width/2+box.scrollLeft)+"px";F.style.top=(r.top-b.top+r.height*.62+box.scrollTop)+"px";}
 function svTick(){const g=SVG_;const T=$("svT");if(!T)return;if(g.guide)svGuide();const f=Math.max(0,g.left/(g.D.t*1000));T.firstElementChild.style.width=(f*100)+"%";T.classList.toggle("low",g.left<10000);
-  $("svS").textContent=Math.ceil(Math.max(0,g.left)/1000);$("svC").textContent=g.combo>=2?`Seri x${g.combo}`:"";$("svRun").textContent=Math.round(g.lira);
+  $("svS").textContent=Math.ceil(Math.max(0,g.left)/1000);$("svC").textContent=g.combo>=2?`Seri x${g.combo}`:"";$("svRun").textContent=Math.round(g.daily?g.pts:g.lira);
   g.cust.forEach(u=>{if(u.gone||!u.el)return;const r=1-u.age/u.pat;u.el.style.setProperty("--p",(r*100).toFixed(1)+"%");u.el.style.setProperty("--pc",r>.5?"#6fd08a":r>.25?"#ffd166":"#e2492f");u.el.classList.toggle("late",r<.22);
     const want=(g.hand&&g.hand.c===u.c&&g.hand.l===u.l)||g.burn.some(b=>b&&!b.burnt&&b.t>=g.D.heat&&b.c===u.c&&b.l===u.l);u.el.classList.toggle("want",want);});
   const O=$("svO");g.burn.forEach((b,i)=>{const el=O.children[i];if(!el||!b||b.burnt)return;const rd=b.t>=g.D.heat;
@@ -260,12 +261,12 @@ function svReplace(){svLayout(true);}
 addEventListener("resize",svReplace);
 function svRenderCust(){const g=SVG_,sc=$("svPlay");if(!sc)return;
   g.cust.forEach(u=>{if(u.el||u.gone)return;const [x,y]=SV_SEATS[u.seat],P=PEOPLE[u.p];const el=document.createElement("div");el.className="cu in";el.dataset.x=x;el.dataset.y=y;el.dataset.u=u.id;
-    el.innerHTML=`<div class="ring"></div><div class="face">${P.img?`<img src="${P.img}" alt="">`:`<b>${P.init||"?"}</b>`}</div><div class="bub">${dishArt(u)}</div>`;
+    el.innerHTML=`<div class="ring"></div><div class="face">${P.img?`<img src="${P.img}" alt="">`:`<b>${P.init||"?"}</b>`}</div><div class="bub">${dishArt(u)}</div>${u.critic?`<span class="critic" aria-label="Yemek yazarı">✒️</span>`:""}`;el.classList.toggle("crit",!!u.critic);
     el.onclick=()=>svTapCust(u);sc.appendChild(el);u.el=el;});
   svLayout(false);}
 function svLeave(u,ok){u.gone=true;const g=SVG_;if(!ok){g.missed++;g.combo=0;if(u.el){u.el.insertAdjacentHTML("beforeend",`<span class="mood">😠</span>`);svPopAt(u.el,"Gitti!");}SFX("no");}
   const el=u.el;if(el){el.classList.add(ok?"ok":"bad");setTimeout(()=>el.remove(),450);}
-  g.nextSpawn=Math.min(g.nextSpawn,ok?700:1400);svRenderTray();}
+  g.nextSpawn=Math.min(g.nextSpawn,ok?700:1400);if(g.daily)g.cool=Math.max(g.cool,ok?500:1000);svRenderTray();}
 function svPopAt(el,txt){if(!el)return;const sc=el.closest(".svscene")||el.parentElement;const r=el.getBoundingClientRect(),b=(sc||document.body).getBoundingClientRect();
   const p=document.createElement("div");p.className="svpop";p.textContent=txt;if(sc&&sc.classList.contains("svscene")){p.style.left=(r.left-b.left+r.width/2)+"px";p.style.top=(r.top-b.top)+"px";sc.appendChild(p);}
   else{p.style.position="fixed";p.style.left=(r.left+r.width/2)+"px";p.style.top=(r.top)+"px";document.body.appendChild(p);}setTimeout(()=>p.remove(),1100);}
@@ -275,6 +276,7 @@ function svTapCust(u){const g=SVG_;if(!g||g.paused||u.gone)return;
   if(!src){if(g.hand){svPopAt(u.el,"Bu değil!");SFX("no");}else{svPopAt(u.el,nm(u.c,u.l)+" ısıt");const ti=$("svTr");const st=ti&&ti.querySelector(`[data-k="${u.c+u.l}"]`);if(st){st.classList.add("need");setTimeout(()=>st.classList.remove("need"),900);}}return;}
   if(src==="hand"){g.hand=null;svRenderHand();}
   const quick=u.age<u.pat*.4;g.combo++;g.bestCombo=Math.max(g.bestCombo,g.combo);g.served++;
+  if(g.daily){const pts=gsPoints(g.daily.rule,u.l,quick,g.combo,u.critic);g.pts+=pts;if(quick)g.tips++;svPopAt(u.el,`+${pts} puan${u.critic?" · Yazar!":quick?" · Hızlı!":""}`);SFX("serve");svLeave(u,true);return;}
   const base=(SV_ECO.base+SV_ECO.lv*u.l)*g.D.mult;const tip=quick?base*(SV_ECO.quick+g.P.tip):base*g.P.tip;const cb=Math.min(SV_ECO.combo,Math.max(0,g.combo-1))*g.D.mult;
   const earn=(base+tip+cb)*(1+g.P.lira);g.lira+=earn;if(quick)g.tips++;
   svPopAt(u.el,`+${Math.round(earn)} ₺${quick?" · Bahşiş!":""}`);SFX("serve");
@@ -306,18 +308,19 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 REWARDS.register({id:"servis",n:"Servis saati",
   reward(res,P){const R={lira:Math.round(res.lira),xp:Math.min(40,res.served*2),ev:res.served};if(res.allServed)R.lira=Math.round(R.lira*1.1);
     if(res.stars>=3){R.g=1;R.e=10;}else if(res.stars>=2)R.e=5;return R;}});
-function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=MG();
+function svEnd(allServed){const g=SVG_;if(!g||g.over)return;if(g.daily){g.over=true;return gsEnd(g);}g.over=true;const m=MG();
   // ocaktaki ve eldeki sağlam tabaklar tezgâha döner
   const back=x=>{let st=g.stock.find(y=>y.c===x.c&&y.l===x.l);if(!st){st={c:x.c,l:x.l,n:0};g.stock.push(st);}st.n++;};
   g.burn.forEach(b=>{if(b&&!b.burnt)back(b);});if(g.hand)back(g.hand);
   m.tz=g.stock.filter(x=>x.n>0);m.plays++;
   const tot=g.served+g.missed,ratio=tot?g.served/tot:0;const stars=g.served<3?(g.served?1:0):ratio>=.95&&!g.burnt?3:ratio>=.75?2:1;
   const res={served:g.served,missed:g.missed,tips:g.tips,combo:g.bestCombo,burnt:g.burnt,lira:g.lira,stars,score:Math.round(g.lira),diff:g.dk,allServed:!!allServed};
+  if(!m.rek||typeof m.rek!=="object")m.rek={};const rp=m.rek[g.dk],rk=res.score;const rNew=Number.isFinite(rp)&&rk>rp,rFirst=!Number.isFinite(rp)&&rk>0;if(rNew||rFirst)m.rek[g.dk]=rk;
   const R=REWARDS.grant("servis",res);
   const nxR=RENO.find(r=>!m.reno[r.id]);const teaser=kasaNext()?"Kasa defterinde yeni bir sayfa seni bekliyor.":kasaHint();
   svOpen(`<div class="svtop"><h2>Servis bitti!</h2><span class="svlira">${LIRA} ${m.lira}</span><button class="svx" type="button" id="svX" aria-label="Kapat">✕</button></div>
    <div class="svres"><div class="stars3">${[1,2,3].map(k=>`<span data-k="${k}">⭐</span>`).join("")}</div>
-   <div class="big">+${R.lira} ₺</div>
+   <div class="big">+${R.lira} ₺</div>${recHTML(rNew,rFirst,Number.isFinite(rp)?rp:null,m.rek[g.dk]||0,rk,"₺","Kişisel rekor ("+g.D.n+")")}
    <div style="font:600 .9rem var(--body);color:#ead6b4">${stars>=3?"Usta işi! Tek tabak bile soğumadı.":stars===2?"Lokanta tıkır tıkır işledi.":g.served?"Fena değil, bir dahakine daha hızlı!":"Misafirler bekledi… Tezgâhtan tabağı ocağa koymayı unutma."}${allServed?" Tezgâh tamamen boşaldı: +%10":""}</div>
    <table><tr><td>Servis</td><td>${g.served}</td></tr><tr><td>Kaçan misafir</td><td>${g.missed}</td></tr><tr><td>Bahşiş</td><td>${g.tips}</td></tr><tr><td>En uzun seri</td><td>${g.bestCombo}</td></tr>${g.burnt?`<tr><td>Yanan tabak</td><td>${g.burnt}</td></tr>`:""}
    ${R.g||R.e?`<tr><td>Ek ödül</td><td>${[R.g?R.g+" 🪙":"",R.e?R.e+" ⚡":""].filter(Boolean).join(" + ")}</td></tr>`:""}<tr><td>Aşçı XP</td><td>+${R.xp}</td></tr></table>
@@ -325,7 +328,7 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=
    ${teaser?`<div class="svteaser">${teaser}</div>`:""}
    <button class="svgo" type="button" id="svHub">Lokantaya dön</button><button class="svbtn2" type="button" id="svBoard" style="width:100%;margin-top:8px">Tahtaya git</button></div>`);
   setTimeout(()=>svEl()&&svEl().querySelectorAll(".stars3 span").forEach(s=>{if(+s.dataset.k<=stars)setTimeout(()=>{s.classList.add("on");SFX("merge",+s.dataset.k+2);},+s.dataset.k*380);}),150);
-  if(stars>=3)setTimeout(()=>celebrate("Usta işi servis!",`+${R.lira} ₺`),1400);
+  if(rNew)setTimeout(()=>{recBurst();celebrate("Yeni rekor!",`${g.D.n}: ${rk} ₺`);},1400);else if(stars>=3)setTimeout(()=>celebrate("Usta işi servis!",`+${R.lira} ₺`),1400);
   $("svX").onclick=svClose;$("svHub").onclick=openLokHub;$("svBoard").onclick=()=>{svClose();setView("board");};}
 
 // ---------- bağlantılar: ana ekran düğmesi, tahtada Tezgâh, sürükle-bırak, ilk açılış sayfası
@@ -346,4 +349,4 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=
   setInterval(()=>{try{renderSvc();const calm=VIEW==="home"&&$("sheet").hidden&&$("dlg").hidden&&!SVG_&&$("tutTip").hidden&&!document.querySelector(".celeb:not([hidden])");quiet=calm?quiet+1:0;
     if(quiet>=2&&svUnlocked()&&!MG().pg.includes("acilis")&&seen(S.chapter)){quiet=0;openKasa(KASA[0],()=>{giftTz();toast("Dede tezgâhta sana birkaç tabak bırakmış. Servis saati düğmesine bas!");renderSvc();});}}catch(e){}},2500);
 })();
-if(window.__FAST)window.__SV={SV_DIFF,SV_ECO,MG,tzPut,svStart,svEnd,openLokHub,openKasa,svTapStock,svTapBurner,svTapCust,svSpawn,REWARDS,RENO,KASA,get G(){return SVG_;},get S(){return S;},renderSvc,svClose,openKasa};
+if(window.__FAST)window.__SV={SV_DIFF,SV_ECO,MG,tzPut,svStart,svEnd,openLokHub,openKasa,svTapStock,svTapBurner,svTapCust,svSpawn,REWARDS,RENO,KASA,get G(){return SVG_;},get S(){return S;},renderSvc,svClose,openKasa,get GS(){return GS;}};

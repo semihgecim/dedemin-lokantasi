@@ -101,3 +101,11 @@ Araçlar: scratchpad/obj/ (kopyası dev/sahneler/obj/):
 - Görünüm: krem/sıcak tema, pirinç fenerler (svlg gradyanı).
 - Önizleme tohumları: `cihaz.html?seed=3` ilk kez oynayan, `seed=2` dönen oyuncu.
 - Gemini resimleri (Semih'in Chrome'u, kendi hesabı): Semih 16 Aralık onayladı, oyuna eklendi: yenileme çizimleri dev/servis/renoimg.json (k. çizim + 1..k birleşik maske, raflardaki hatıralar korunur), arayüz parçaları dev/servis/svimg.json (beyaz zemin silindi). Üretici betikler: dev/servis/resim/ (Gemini çıktıları repo dışında, /home/user/gemini-cikti yolu betikte değiştirilir). Dosyalar repo dışında: /mnt/project-files/gemini-servis-saati/ (reno1-8, arayuz1-8; 16/16 tamam, 16 Aralık). Yenileme resimleri tek sohbette, bos.jpg'den; kayma kontrolü kenar korelasyonu ile (hepsi dx=0 dy=0).
+
+## 16 Aralık 2026 · Günün servisi + haftalık yarış (dal: gunun-servisi)
+- Kod: `dev/servis/gunun.js` (inject.py servis.js'ten sonra ekler). Kayıt: `S.mg.gs` {d, rule, score, served, sent, rek}, `S.mg.yar` {tk (24 harf cihaz anahtarı), g:{code,nick}}, normal servis rekoru `S.mg.rek[zorluk]`.
+- Gün İstanbul saatine göre; hafta Pazartesi başlar. 12 kural, 14 Aralık 2026'dan itibaren sırayla döner (`GS_RULES`; sunucuda `yaris_kural` aynı sırayı tutar: kural eklenir/sırası değişirse İKİSİ birlikte değişmeli, puan sınırları da).
+- Adalet: menü, 140 misafirlik sıra, sabır ve stok gün tohumundan (herkeste aynı); yenileme avantajları sıfır, tezgâh harcanmaz, rehber yok. Yarış hakkı oyun başlarken kullanılır; sonrası alıştırma (tabloya ve rekora sayılmaz).
+- Supabase (Semih 16 Aralık "Kur" dedi): tablolar `yaris_gruplar`, `yaris_uyeler`, `yaris_skorlar`; RLS açık, politika yok, anon doğrudan okuyamaz/yazamaz; yalnızca RPC: `yaris_grup_kur`, `yaris_katil`, `yaris_skor_gonder`, `yaris_tablo`. Oyuncu = sha256(cihaz anahtarı). Skor bir kez yazılır, değiştirilemez; kural başına üst sınır = kusursuz bot × 1,5. `saves` tablosuna dokunulmadı. SQL: `dev/servis/supabase/yaris.sql`, geri alma: `yaris_geri_al.sql`.
+- Önizlemede (githack, ?onizleme) yarış cihaz içi sahte tabloyu kullanır (örnek arkadaşlar "(örnek)" ekli), gerçek sunucuya istek atmaz.
+- Testler: `test/gs_test.js` (52 kontrol), `test/gs_bot.js` (kural başına puan ölçümü, GS_JSON=dosya ile sınır çıktısı), `test/sv_test.js index.html <gerçek-kayıtlar.json>`.
