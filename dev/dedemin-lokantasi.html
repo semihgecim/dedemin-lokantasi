@@ -3245,10 +3245,10 @@ function svScene(id){const k=renoN();const f=`brightness(${(.97+k*.012).toFixed(
 
 // ---------- servis saati oyunu
 // Zorluk: süre kısalır, misafir sık gelir, sabır azalır, tabak çabuk yanar; karşılığında tabak başına kazanç artar.
-// Denge ölçümü: dev/servis/test/denge.js (aynı başarıda Kolay < Orta < Usta; ortalama oyuncu 8 yenilemeyi ~15-20 serviste bitirir)
-const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1500,burn:0,spawn:4300,seats:3,mult:1.15,d:"90 sn · sakin tempo"},
-  orta:{n:"Orta",t:75,pat:17000,heat:1500,burn:5000,spawn:3000,seats:4,mult:1.6,d:"75 sn · tabak yanabilir · kazanç daha yüksek"},
-  usta:{n:"Usta",t:60,pat:13000,heat:1500,burn:3500,spawn:2200,seats:5,mult:2.3,d:"60 sn · hızlı ve yakıcı · en yüksek kazanç"}};
+// Denge ölçümü: dev/servis/test/denge.js (dolu tezgâhta ortalama oyuncu: Kolay ~400, Orta ~500, Usta ~620 lira; 16 Ara 2026, Semih)
+const SV_DIFF={kolay:{n:"Kolay",t:90,pat:24000,heat:1500,burn:0,spawn:4300,seats:3,mult:1.2,d:"90 sn · sakin tempo"},
+  orta:{n:"Orta",t:75,pat:17000,heat:1500,burn:5000,spawn:3000,seats:4,mult:2.0,d:"75 sn · tabak yanabilir · kazanç daha yüksek"},
+  usta:{n:"Usta",t:60,pat:13000,heat:1500,burn:3500,spawn:2200,seats:5,mult:3.3,d:"60 sn · hızlı ve yakıcı · en yüksek kazanç"}};
 const SV_ECO={base:2,lv:1.6,quick:.5,combo:4}; // tabak başı: (base + lv×seviye) × zorluk çarpanı
 const SV_SEATS=[[350,560],[600,470],[900,560],[500,770],[720,810]];
 let SVG_=null; // çalışan oyun
