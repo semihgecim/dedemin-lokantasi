@@ -100,4 +100,4 @@ Araçlar: scratchpad/obj/ (kopyası dev/sahneler/obj/):
 - Bulunabilirlik: düğme adı "Servis saati"; parmak ipucu yalnızca hiç oynamamış oyuncuya bir kez (S.mg.tipPill); ilk serviste 3 adım rehberi (S.mg.rehber).
 - Görünüm: krem/sıcak tema, pirinç fenerler (svlg gradyanı).
 - Önizleme tohumları: `cihaz.html?seed=3` ilk kez oynayan, `seed=2` dönen oyuncu.
-- Gemini resimleri (Semih'in Chrome'u, kendi hesabı): üretilenler oyuna EKLENMEDİ, onay bekliyor. Dosyalar repo dışında: /mnt/project-files/gemini-servis-saati/ (reno1-8, arayuz1-6). Eksik: arayuz7-cekmece, arayuz8-kumsaati. Yenileme resimleri tek sohbette, bos.jpg'den; kayma kontrolü kenar korelasyonu ile (hepsi dx=0 dy=0).
+- Gemini resimleri (Semih'in Chrome'u, kendi hesabı): üretilenler oyuna EKLENMEDİ, onay bekliyor. Dosyalar repo dışında: /mnt/project-files/gemini-servis-saati/ (reno1-8, arayuz1-8; 16/16 tamam, 16 Aralık). Yenileme resimleri tek sohbette, bos.jpg'den; kayma kontrolü kenar korelasyonu ile (hepsi dx=0 dy=0).
