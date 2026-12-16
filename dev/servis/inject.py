@@ -6,7 +6,10 @@ h=open(SRC,encoding="utf8").read()
 js=open(os.path.join(R,"dev","servis","servis.js"),encoding="utf8").read()
 css=open(os.path.join(R,"dev","servis","servis.css"),encoding="utf8").read()
 B,E="/* SERVIS-SAATI:BEGIN */","/* SERVIS-SAATI:END */"
-block=B+"\nconst SV_CSS="+json.dumps(css,ensure_ascii=False)+";\n"+js+"\n"+E+"\n"
+def jl(f):
+    fp=os.path.join(R,"dev","servis",f)
+    return json.dumps(json.load(open(fp,encoding="utf8")) if os.path.exists(fp) else {})  # "anahtar": "data:..." biçimi build_site.py'nin resim ayırıcısıyla uyumlu
+block=B+"\nconst SV_CSS="+json.dumps(css,ensure_ascii=False)+";\nconst SVIMG="+jl("svimg.json")+";\nconst RENOIMG="+jl("renoimg.json")+";\n"+js+"\n"+E+"\n"
 if B in h:
     i=h.index(B);j=h.index(E)+len(E)+1;h=h[:i]+block+h[j:]
 else:

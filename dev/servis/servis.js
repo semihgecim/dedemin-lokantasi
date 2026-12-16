@@ -19,8 +19,13 @@ const REWARDS={games:{},
     const b=m.best[id]||{};b.n=(b.n||0)+1;if((res.score||0)>(b.score||0))b.score=res.score;if((res.stars||0)>(b.stars||0))b.stars=res.stars;m.best[id]=b;
     save();renderTop();renderSvc();return R;}
 };
-const LIRA='<span class="lira">₺</span>';
-const SV_BELL=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12a4 4 0 0 1 4 4v2c9 2 15 10 15 20v6H13v-6c0-10 6-18 15-20v-2a4 4 0 0 1 4-4z" fill="#f2c14e" stroke="#3b2414" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="44" width="48" height="7" rx="3.5" fill="#c98a2e" stroke="#3b2414" stroke-width="3"/><path d="M22 30q3-6 9-8" stroke="#fff3c4" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+// Gemini resimleri (Semih onayladı, 16 Aralık 2026): SVIMG arayüz parçaları, RENOIMG yenileme çizimleri + maskeleri (inject.py ekler)
+const SVI=k=>(typeof SVIMG!=="undefined"&&SVIMG["mk:ui_"+k])||"";
+const SVICO=k=>SVI(k)?`<img class="svico" src="${SVI(k)}" alt="">`:"";
+const LIRA=SVI("sikke")?`<span class="lira img" role="img" aria-label="lira"><img src="${SVI("sikke")}" alt=""></span>`:'<span class="lira">₺</span>';
+(function(){try{const r=document.documentElement;["ocak","tabak"].forEach(k=>{if(SVI(k))r.style.setProperty("--svi-"+k,`url("${SVI(k)}")`);});if(SVI("ocak"))r.classList.add("svimg");}catch(e){}})();
+const SV_BELL0=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12a4 4 0 0 1 4 4v2c9 2 15 10 15 20v6H13v-6c0-10 6-18 15-20v-2a4 4 0 0 1 4-4z" fill="#f2c14e" stroke="#3b2414" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="44" width="48" height="7" rx="3.5" fill="#c98a2e" stroke="#3b2414" stroke-width="3"/><path d="M22 30q3-6 9-8" stroke="#fff3c4" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`;
+const SV_BELL=SVI("zil")?`<img src="${SVI("zil")}" alt="">`:SV_BELL0;
 const SV_TRAY=`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="27" ry="11" fill="#d8a352" stroke="#3b2414" stroke-width="2.6"/><ellipse cx="32" cy="39" rx="21" ry="7" fill="#f2cf86"/><path d="M14 38q-1-16 18-18t18 18" fill="#e9e2d2" stroke="#3b2414" stroke-width="2.6"/><path d="M22 28q5-5 12-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="18" r="3.2" fill="#c98a2e" stroke="#3b2414" stroke-width="2"/></svg>`;
 
 // ---------- lokanta yenileme (meta döngü): her parça hem lokantayı görsel olarak canlandırır hem servise kalıcı katkı verir
@@ -34,8 +39,6 @@ const RENO=[
  {id:"cicek",n:"Masalara çiçek",cost:1100,perk:{tip:.10},d:"Bahşişler %10 artar"},
  {id:"tabela",n:"Tabelayı yaldızla",cost:1500,perk:{seats:1,lira:.10},d:"Bir masa daha, servis kazancı +%10"}];
 const renoN=()=>RENO.filter(r=>MG().reno[r.id]).length;
-// (yeni çizimler gelince RENOIMG[id] = maske/üst katman resmi olarak eklenecek; o zamana kadar ışık ve hareket efektleri)
-const RENOIMG={};
 
 // ---------- kasa defteri: kısa, merak uyandıran sayfalar (mektup/sayfa ağırlıklı, diyalog yok)
 const KASA=[
@@ -51,13 +54,13 @@ const kasaHint=()=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k));if(!p
   return {acilis:"",ilk:"İlk servisten sonra defterde yeni bir sayfa açılacak.",reno1:"Lokantada ilk yenilemeyi yapınca bir sayfa daha çıkacak.",semaver:"Semaveri parlatınca dibinde bir şey bulabilirsin.",reno4:"Dört yenilemeden sonra yeni sayfa.",son:"Bütün yenilemeler bitince küçük çekmece açılacak."}[p.k]||"";};
 function openKasa(p,after){const m=MG();
   $("paper").innerHTML=`<div class="phead"><img src="${FACES.dede}" alt=""><div><div class="date">${p.d}</div><div class="pwho">${p.t}</div></div></div><div class="hand">${dedeFix(p.h)}</div>
-   ${p.k==="son"?`<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}<div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
+   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}<div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
   $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
     if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
     save();$("sheet").hidden=true;renderTop();renderSvc();if(after)after();};}
 function openKasaList(){const m=MG();
-  $("paper").innerHTML=`<h3>Kasa defteri</h3><div class="note">Lokantanın eski kasasından çıkan defter. ${m.pg.length}/${KASA.length} sayfa okundu.</div>
-   <div class="pages">${KASA.map(p=>m.pg.includes(p.k)?`<button type="button" data-k="${p.k}">${p.t}<span>${p.d}</span></button>`:`<button type="button" class="locked" disabled>Açılmamış sayfa<span>Sırası gelince</span></button>`).join("")}</div>
+  $("paper").innerHTML=`<h3>${SVICO("defter")}Kasa defteri</h3><div class="note">Lokantanın eski kasasından çıkan defter. ${m.pg.length}/${KASA.length} sayfa okundu.</div>
+   <div class="pages">${KASA.map(p=>m.pg.includes(p.k)?`<button type="button" data-k="${p.k}">${p.t}<span>${p.d}</span></button>`:`<button type="button" class="locked" disabled>${SVICO("anahtar")}Açılmamış sayfa<span>Sırası gelince</span></button>`).join("")}</div>
    <div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaBack">Kapat</button>`;
   $("sheet").hidden=false;$("kasaBack").onclick=()=>{$("sheet").hidden=true;};
   $("paper").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openKasa(KASA.find(p=>p.k===b.dataset.k),openKasaList));}
@@ -95,31 +98,39 @@ function svCoach(){const m=MG(),p=$("svPill");if(!p||p.hidden||m.tipPill||m.play
 // ---------- sahne: dedenin lokantası (hatıralar + yenilemeler)
 function svBaseSVG(id){const n=lokCount();
   const ms=LOKIMG.m.slice(0,n).map(u=>`<image href="${u}" x="0" y="0" width="1200" height="900" preserveAspectRatio="none"/>`).join("");
-  return `<svg class="base" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900">${n>=20?'<rect width="1200" height="900" fill="#fff"/>':ms}</mask></defs>
-   <image href="${LOKIMG.b}" x="0" y="0" width="1200" height="900"/>${n?`<image href="${LOKIMG.a}" x="0" y="0" width="1200" height="900" mask="url(#${id})"/>`:""}</svg>`;}
-function svFxSVG(){const R=MG().reno,o=[];const g=(x,y,r,c,op)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#svg${c||"w"})" opacity="${op||1}"/>`;
+  // yenileme: k. çizim (1..k hepsini içerir), yalnız yenilenen yerler maskeyle açılır; raflardaki hatıralar korunur
+  const k=renoN(),ri=RENOIMG["mk:ri"+k],rm=RENOIMG["mk:rm"+k],rn=!!(k&&ri&&rm);
+  return `<svg class="base" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900">${n>=20?'<rect width="1200" height="900" fill="#fff"/>':ms}</mask>${rn?`<mask id="${id}r" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><image href="${rm}" x="0" y="0" width="1200" height="900" preserveAspectRatio="none"/></mask>`:""}</defs>
+   <image href="${LOKIMG.b}" x="0" y="0" width="1200" height="900"/>${n?`<image href="${LOKIMG.a}" x="0" y="0" width="1200" height="900" mask="url(#${id})"/>`:""}${rn?`<image href="${ri}" x="0" y="0" width="1200" height="900" mask="url(#${id}r)"/>`:""}</svg>`;}
+function svFxSVG(){const R=MG().reno,o=[],IMG=!!RENOIMG["mk:ri1"];const g=(x,y,r,c,op)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#svg${c||"w"})" opacity="${op||1}"/>`;
   const defs=`<defs><radialGradient id="svgw"><stop offset="0" stop-color="#fff1b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc35c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
    <linearGradient id="svlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffc857"/><stop offset="1" stop-color="#f39a2e"/></linearGradient>
    <radialGradient id="svgs"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
    <linearGradient id="svbm" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></linearGradient>
    <pattern id="svkil" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#a8321f"/><path d="M30 6l18 24-18 24-18-24z" fill="#e6a23a"/><path d="M30 16l10 14-10 14-10-14z" fill="#2f4f7a"/><path d="M0 0l8 8M60 0l-8 8M0 60l8-8M60 60l-8-8" stroke="#f3e2c0" stroke-width="3"/></pattern></defs>`;
-  if(R.kilim)o.push(`<g opacity=".92" style="mix-blend-mode:multiply"><path d="M330 890L520 700H1040L1200 860V900H330Z" fill="url(#svkil)"/><path d="M330 890L520 700H1040L1200 860" fill="none" stroke="#f3e2c0" stroke-width="10" stroke-dasharray="4 9"/></g>`);
-  if(R.pencere){o.push(`<g class="beam"><path d="M1000 90L1200 60L1200 520L640 900L420 900Z" fill="url(#svbm)" opacity=".5"/><path d="M1060 120L1200 110L1200 430L820 900L700 900Z" fill="url(#svbm)" opacity=".45"/></g>`);
+  if(R.kilim&&!IMG)o.push(`<g opacity=".92" style="mix-blend-mode:multiply"><path d="M330 890L520 700H1040L1200 860V900H330Z" fill="url(#svkil)"/><path d="M330 890L520 700H1040L1200 860" fill="none" stroke="#f3e2c0" stroke-width="10" stroke-dasharray="4 9"/></g>`);
+  if(R.pencere){if(!IMG)o.push(`<g class="beam"><path d="M1000 90L1200 60L1200 520L640 900L420 900Z" fill="url(#svbm)" opacity=".5"/><path d="M1060 120L1200 110L1200 430L820 900L700 900Z" fill="url(#svbm)" opacity=".45"/></g>`);
     for(let k=0;k<12;k++)o.push(`<circle class="mote" cx="${880+(k*53)%300}" cy="${260+(k*97)%420}" r="${2+k%3}" fill="#fff4cf" style="animation-delay:${-k*0.8}s"/>`);}
-  if(R.isik){const pts=[];for(const [x0,y0,x1,y1,sag] of [[0,20,250,110,50],[330,120,900,120,40],[900,120,1200,20,40]]){for(let k=0;k<=12;k++){const t=k/12,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(Math.PI*t)*sag;pts.push([x,y]);}}
+  if(R.isik&&IMG)[[45,70],[205,135],[430,165],[685,160],[860,155],[1045,45]].forEach(([x,y],k)=>o.push(`<g class="twk" style="animation-delay:${-k*0.53}s">${g(x,y,30,"w",.7)}</g>`));
+  if(R.isik&&!IMG){const pts=[];for(const [x0,y0,x1,y1,sag] of [[0,20,250,110,50],[330,120,900,120,40],[900,120,1200,20,40]]){for(let k=0;k<=12;k++){const t=k/12,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(Math.PI*t)*sag;pts.push([x,y]);}}
     o.push(`<path d="${pts.map((p,i)=>(i%13?"L":"M")+p[0].toFixed(0)+" "+p[1].toFixed(0)).join("")}" stroke="#3b2414" stroke-width="2" fill="none" opacity=".6"/>`);
     pts.forEach((p,i)=>o.push(`<g class="twk" style="animation-delay:${-(i%7)*0.37}s">${g(p[0],p[1]+6,22,"w",.9)}<circle cx="${p[0]}" cy="${p[1]+6}" r="5" fill="#fff4c4"/></g>`));}
   // masa fenerleri: pirinç çerçeve, içi yanan amber cam (eskiden koyu kutu gibi görünüyordu)
-  if(R.fener)[[600,488],[945,520],[720,640]].forEach(([x,y],k)=>o.push(`${g(x,y-34,105,"w",.95)}<g class="fnr"><path d="M${x-9} ${y-66}q9-16 18 0" stroke="#b07a26" stroke-width="3.5" fill="none"/>
+  if(R.fener&&IMG)[[608,478],[940,512],[712,612],[1135,742]].forEach(([x,y],k)=>o.push(`<g class="twk" style="animation-delay:${-k*0.4}s">${g(x,y,85,"w",.75)}</g>`));
+  if(R.fener&&!IMG)[[600,488],[945,520],[720,640]].forEach(([x,y],k)=>o.push(`${g(x,y-34,105,"w",.95)}<g class="fnr"><path d="M${x-9} ${y-66}q9-16 18 0" stroke="#b07a26" stroke-width="3.5" fill="none"/>
    <path d="M${x-17} ${y-52}L${x} ${y-68}L${x+17} ${y-52}Z" fill="#e0a83c" stroke="#8a5a16" stroke-width="2.5" stroke-linejoin="round"/>
    <rect x="${x-13}" y="${y-52}" width="26" height="40" rx="5" fill="url(#svlg)" stroke="#b07a26" stroke-width="3"/><path d="M${x} ${y-52}v40" stroke="#c8902e" stroke-width="1.6" opacity=".55"/>
    <path class="flame" style="animation-delay:${-k*.3}s" d="M${x} ${y-44}q9 11 0 22q-9-11 0-22z" fill="#fffbe6"/>
    <rect x="${x-18}" y="${y-14}" width="36" height="8" rx="3.5" fill="#e0a83c" stroke="#8a5a16" stroke-width="2.5"/></g>`));
-  if(R.semaver){o.push(g(318,450,90,"w",.55)+`<path class="glint" d="M300 420l8 -18 8 18 18 8 -18 8 -8 18 -8 -18 -18 -8z" fill="#fff8dc"/>`);
+  if(R.semaver&&IMG){o.push(g(315,455,85,"w",.45)+`<path class="glint" d="M296 430l7 -16 7 16 16 7 -16 7 -7 16 -7 -16 -16 -7z" fill="#fff8dc"/>`);
+    for(let k=0;k<4;k++)o.push(`<circle class="steam" cx="${308+k*6}" cy="375" r="${14+k*4}" fill="url(#svgs)" style="animation-delay:${-k*0.8}s"/>`);}
+  if(R.semaver&&!IMG){o.push(g(318,450,90,"w",.55)+`<path class="glint" d="M300 420l8 -18 8 18 18 8 -18 8 -8 18 -8 -18 -18 -8z" fill="#fff8dc"/>`);
     for(let k=0;k<4;k++)o.push(`<circle class="steam" cx="${305+k*7}" cy="360" r="${16+k*4}" fill="url(#svgs)" style="animation-delay:${-k*0.8}s"/>`);}
   if(R.tezgah)o.push(`<g class="glint" style="animation-delay:-1.5s"><path d="M150 575l6-14 6 14 14 6-14 6-6 14-6-14-14-6z" fill="#fff8dc"/></g><g class="glint" style="animation-delay:-3s"><path d="M380 495l5-12 5 12 12 5-12 5-5 12-5-12-12-5z" fill="#fff8dc"/></g>${g(250,560,140,"w",.35)}`);
-  if(R.cicek){const u=GIMG["name:Çiçek"];[[600,470],[975,505],[730,600]].forEach(([x,y])=>o.push(u?`<image href="${u}" x="${x-38}" y="${y-62}" width="76" height="76"/>`:`<circle cx="${x}" cy="${y-24}" r="16" fill="#e2492f"/>`));}
-  if(R.tabela){const nmS=`${DN().toLocaleUpperCase("tr-TR")} USTA`;o.push(`<g transform="translate(18 150) rotate(-2)"><path d="M10 0h200v14h-200z" fill="#3b2414"/><rect x="0" y="10" width="220" height="74" rx="10" fill="#5a3418" stroke="#2a1608" stroke-width="5"/><rect x="10" y="20" width="200" height="54" rx="6" fill="none" stroke="#e8b84a" stroke-width="3"/>
+  if(R.cicek&&!IMG){const u=GIMG["name:Çiçek"];[[600,470],[975,505],[730,600]].forEach(([x,y])=>o.push(u?`<image href="${u}" x="${x-38}" y="${y-62}" width="76" height="76"/>`:`<circle cx="${x}" cy="${y-24}" r="16" fill="#e2492f"/>`));}
+  if(R.tabela&&IMG){const nm=DN().toLocaleUpperCase("tr-TR").replace(/[<&]/g,""),fs=nm.length>9?10:nm.length>6?12:14;
+    o.push(`<g font-family="Georgia,serif" text-anchor="middle" fill="#ffd77a" stroke="#2a1608" stroke-width="2.4" paint-order="stroke" font-weight="700"><text x="190" y="${327}" font-size="${fs}">${nm}</text><text x="190" y="345" font-size="9.5">USTA LOKANTASI</text><text x="190" y="361" font-size="9.5">1958</text></g>`);}
+  if(R.tabela&&!IMG){const nmS=`${DN().toLocaleUpperCase("tr-TR")} USTA`;o.push(`<g transform="translate(18 150) rotate(-2)"><path d="M10 0h200v14h-200z" fill="#3b2414"/><rect x="0" y="10" width="220" height="74" rx="10" fill="#5a3418" stroke="#2a1608" stroke-width="5"/><rect x="10" y="20" width="200" height="54" rx="6" fill="none" stroke="#e8b84a" stroke-width="3"/>
    <text x="110" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${nmS.length>12?17:20}" fill="#ffd77a">${nmS.replace(/[<&]/g,"")}</text><text x="110" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#ffd77a">LOKANTASI · 1958</text></g>`);}
   return `<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${o.join("")}</svg>`;}
 function svScene(id){const k=renoN();const f=`brightness(${(.97+k*.012).toFixed(3)}) saturate(${(1.02+k*.02).toFixed(2)}) sepia(${(.06-k*.006).toFixed(3)})`;
@@ -148,7 +159,7 @@ function openLokHub(){if(!svUnlocked()){toast("Servis saati, Bursa dükkânında
   const tzH=m.tz.length?m.tz.map(x=>`<span class="stk" style="cursor:default;width:58px"><span class="pi">${dishArt(x)}</span><b>${x.n}</b><small>${nm(x.c,x.l)}</small></span>`).join(""):`<p style="margin:0">Tezgâh boş. Tahtada 2. seviye ve üstü yemekleri <b>Tezgâh</b> düğmesine sürükle ya da yemeğe dokunup Tezgâh'a bas. Yemek ne kadar ilerideyse o kadar porsiyon eder.</p>`;
   svOpen(`<div class="svtop"><h2>${(()=>{const n=DN();return n+"'"+trSuf(n,"in");})()} Lokantası</h2><span class="svlira">${LIRA} <span id="svLira">${m.lira}</span></span><button class="svx" type="button" id="svX" aria-label="Kapat">✕</button></div>
    ${svScene("svHubScene")}
-   <div class="svcard"><h4>🛎 Servis saati</h4><p>Tezgâhtaki yemekleri ocakta ısıt, misafir soğumadan yetiştir. Kazandığın lira lokantayı yeniler.</p>
+   <div class="svcard"><h4>${SVICO("zil")||"🛎"} Servis saati</h4><p>Tezgâhtaki yemekleri ocakta ısıt, misafir soğumadan yetiştir. Kazandığın lira lokantayı yeniler.</p>
     <div class="diffs">${Object.entries(SV_DIFF).map(([k,v])=>`<button type="button" class="dif${k===D?" on":""}" data-d="${k}">${v.n}<small>${v.d}</small></button>`).join("")}</div>
     <div class="svlbl">Tezgâh · ${tzPortions()} porsiyon · ${m.tz.length}/${tzMax()} çeşit</div><div class="tray">${tzH}</div>
     <button class="svgo" type="button" id="svStart" ${tzPortions()?"":"disabled"}>Servisi başlat<small>${tzPortions()?`${Math.min(SV_DIFF[D].seats,3+P.seats)} masa · ${2+P.burners} ocak`:"Önce tezgâha yemek koy"}</small></button>
@@ -156,7 +167,7 @@ function openLokHub(){if(!svUnlocked()){toast("Servis saati, Bursa dükkânında
    <div class="svcard"><h4>🔨 Lokantayı yenile · ${own}/${RENO.length}</h4><div class="svbar"><i style="width:${own/RENO.length*100}%"></i></div>
     <div class="reno">${RENO.map(r=>{const o=m.reno[r.id],can=!o&&m.lira>=r.cost,lk=!o&&r!==next;return `<button type="button" class="rn${o?" own":can&&!lk?" can":""}${lk?" lock":""}" data-r="${r.id}"><b>${r.n}</b><small>${r.d}</small><span class="cost">${o?"✓ Yenilendi":LIRA+" "+r.cost}</span></button>`;}).join("")}</div>
     <p style="margin-top:8px">${next?`Sıradaki: <b>${next.n}</b>. Yenilemeler sırayla yapılır.`:"Lokanta eski hâline döndü!"}</p></div>
-   <div class="svcard"><h4>📒 Kasa defteri · ${m.pg.length}/${KASA.length}</h4><p>${kasaHint()||"Bütün sayfalar okundu."}</p><button class="svbtn2" type="button" id="svKasa">Defteri aç</button>
+   <div class="svcard"><h4>${SVICO("defter")||"📒"} Kasa defteri · ${m.pg.length}/${KASA.length}</h4><p>${kasaHint()||"Bütün sayfalar okundu."}</p><button class="svbtn2" type="button" id="svKasa">Defteri aç</button>
     <h4 style="margin-top:12px">🪙 Kasadan harca</h4><p>Lirayı tahtada da kullanabilirsin.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="svbtn2" type="button" id="svEx1">${LIRA} 60 → 15 ⚡</button><button class="svbtn2" type="button" id="svEx2">${LIRA} 200 → 1 🪙</button></div></div>
    ${SV_PREVIEW?`<div class="svtest">Önizleme test düğmeleri (yalnızca önizlemede): <button class="svbtn2" type="button" id="svT1">+300 ₺</button><button class="svbtn2" type="button" id="svT2">Tezgâha tabak</button><button class="svbtn2" type="button" id="svT3">Yenilemeleri sıfırla</button></div>`:""}`);
@@ -179,7 +190,7 @@ function svStart(dk){const m=MG(),D=SV_DIFF[dk]||SV_DIFF.kolay,P=REWARDS.perks()
     cust:[],burn:Array.from({length:2+P.burners},()=>null),hand:null,served:0,missed:0,tips:0,combo:0,bestCombo:0,lira:0,burnt:0,nextSpawn:600,ppl:svPeople(),seatN:Math.min(D.seats,3+P.seats),uid:0,guide:!m.rehber&&!m.liraTot};
   SVG_=g;
   svOpen(`<div class="svtop"><h2>Servis saati · ${D.n}</h2><span class="svlira">${LIRA} <span id="svRun">0</span></span><button class="svx" type="button" id="svP" aria-label="Mola">❚❚</button></div>
-   <div class="svhud"><div class="svtime" id="svT"><i></i></div><span class="svsec" id="svS">${D.t}</span><span class="svcombo" id="svC"></span></div>
+   <div class="svhud">${SVI("kum")?`<img class="svhg" src="${SVI("kum")}" alt="">`:""}<div class="svtime" id="svT"><i></i></div><span class="svsec" id="svS">${D.t}</span><span class="svcombo" id="svC"></span></div>
    ${svScene("svPlay")}
    ${g.guide?`<div class="svsteps" id="svSteps"><span data-s="1"><i>1</i>Tezgâhtan seç</span><span data-s="2"><i>2</i>Ocakta ısıt</span><span data-s="3"><i>3</i>Misafire ver</span></div>`:""}
    <div class="svtip" id="svTip">Tezgâhtan bir tabağa dokun, ocakta ısınsın. Isınınca misafire dokun.</div>

@@ -1,6 +1,6 @@
 # Servis saati · yeni resimler (8 yenileme + 8 arayüz parçası)
 
-Bu resimler gelene kadar oyun çalışıyor: yenilemeler şimdilik ışık, kilim deseni ve hareket efektleriyle gösteriliyor.
+16 resim üretildi ve 16 Aralık 2026da oyuna eklendi (dev/servis/renoimg.json, dev/servis/svimg.json).
 Resimler gelince her yenileme, lokanta sahnesinde gerçek çizimle açılacak (dev/tools/lok.py'deki gibi önce/sonra farkından maske çıkarılır).
 
 ---
