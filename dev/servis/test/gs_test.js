@@ -75,7 +75,7 @@ function play(w){const V=w.__SV,g=V.G;let next=0,guard=0;
   // 5) normal servis: zorluk başına kişisel rekor
   m.tz=[{c:"k",l:3,n:6}];V.svStart("kolay");let gn=V.G;ok(gn&&!gn.daily,"normal servis başladı");
   V.svSpawn();V.svTapStock(0);gn.burn[0].t=99999;gn.D=Object.assign({},gn.D,{burn:0});V.svTapCust(gn.cust.find(x=>!x.gone));V.svEnd(false);
-  const r1=V.MG().rek.kolay;ok(r1>0&&/İlk rekorun kaydedildi/.test(w.document.getElementById("svc").textContent),"normal serviste ilk rekor: "+r1+" ₺");
+  const r1=V.MG().rek.kolay;{const bg=w.document.querySelector("#svc .big");ok(bg&&bg.textContent.replace(/\D/g,"")===String(r1),"rekor, ekrandaki kazançla aynı sayı");}ok(r1>0&&/İlk rekorun kaydedildi/.test(w.document.getElementById("svc").textContent),"normal serviste ilk rekor: "+r1+" ₺");
   V.svStart("kolay");gn=V.G;V.svEnd(false);ok(V.MG().rek.kolay===r1&&new RegExp("Rekora "+r1+" ₺ kaldı").test(w.document.getElementById("svc").textContent),"rekor kırılmayınca kalan fark yazıyor");
   V.MG().rek.kolay=1;m.tz=[{c:"k",l:3,n:6}];V.svStart("kolay");gn=V.G;V.svSpawn();V.svTapStock(0);gn.burn[0].t=99999;gn.D=Object.assign({},gn.D,{burn:0});V.svTapCust(gn.cust.find(x=>!x.gone));V.svEnd(false);
   ok(V.MG().rek.kolay>1&&w.document.querySelector("#svc .svrec.new"),"normal serviste yeni rekor kutlanıyor");

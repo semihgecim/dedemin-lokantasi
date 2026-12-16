@@ -3422,8 +3422,9 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;if(g.daily){g.over=t
   m.tz=g.stock.filter(x=>x.n>0);m.plays++;
   const tot=g.served+g.missed,ratio=tot?g.served/tot:0;const stars=g.served<3?(g.served?1:0):ratio>=.95&&!g.burnt?3:ratio>=.75?2:1;
   const res={served:g.served,missed:g.missed,tips:g.tips,combo:g.bestCombo,burnt:g.burnt,lira:g.lira,stars,score:Math.round(g.lira),diff:g.dk,allServed:!!allServed};
-  if(!m.rek||typeof m.rek!=="object")m.rek={};const rp=m.rek[g.dk],rk=res.score;const rNew=Number.isFinite(rp)&&rk>rp,rFirst=!Number.isFinite(rp)&&rk>0;if(rNew||rFirst)m.rek[g.dk]=rk;
   const R=REWARDS.grant("servis",res);
+  // rekor, ekranda gösterilen kazançla (tezgâh ödülü dahil) aynı sayı olsun
+  if(!m.rek||typeof m.rek!=="object")m.rek={};const rp=m.rek[g.dk],rk=Math.round(R.lira)||0;const rNew=Number.isFinite(rp)&&rk>rp,rFirst=!Number.isFinite(rp)&&rk>0;if(rNew||rFirst){m.rek[g.dk]=rk;save();}
   const nxR=RENO.find(r=>!m.reno[r.id]);const teaser=kasaNext()?"Kasa defterinde yeni bir sayfa seni bekliyor.":kasaHint();
   svOpen(`<div class="svtop"><h2>Servis bitti!</h2><span class="svlira">${LIRA} ${m.lira}</span><button class="svx" type="button" id="svX" aria-label="Kapat">✕</button></div>
    <div class="svres"><div class="stars3">${[1,2,3].map(k=>`<span data-k="${k}">⭐</span>`).join("")}</div>
