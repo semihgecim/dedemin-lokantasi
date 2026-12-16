@@ -50,11 +50,11 @@ const KASA=[
  {k:"son",t:"Kasa defteri · son sayfa",d:"Küçük çekmece",h:"Çekmecede sararmış tek bir lira var.\nAltında dedenin son notu:\n“İlk müşterim İsmail'di.\nBu lira onun parasıdır.\nHâlâ gelirse çorbası benden.”"}];
 const KASA_REQ={acilis:()=>svUnlocked(),ilk:()=>MG().plays>=1,reno1:()=>renoN()>=1,semaver:()=>!!MG().reno.semaver,reno4:()=>renoN()>=4,son:()=>renoN()>=RENO.length};
 const kasaNext=()=>{const m=MG();return KASA.find(p=>!m.pg.includes(p.k)&&KASA_REQ[p.k]());};
-const kasaHint=()=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k));if(!p)return "";
+const kasaHint=(skip)=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k)&&q.k!==skip);if(!p)return "";
   return {acilis:"",ilk:"İlk servisten sonra defterde yeni bir sayfa açılacak.",reno1:"Lokantada ilk yenilemeyi yapınca bir sayfa daha çıkacak.",semaver:"Semaveri parlatınca dibinde bir şey bulabilirsin.",reno4:"Dört yenilemeden sonra yeni sayfa.",son:"Bütün yenilemeler bitince küçük çekmece açılacak."}[p.k]||"";};
 function openKasa(p,after){const m=MG();
   $("paper").innerHTML=`<div class="phead"><img src="${FACES.dede}" alt=""><div><div class="date">${p.d}</div><div class="pwho">${p.t}</div></div></div><div class="hand">${dedeFix(p.h)}</div>
-   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}${p.k==="son"?"":`<div class="note small">${kasaHint()}</div>`}<button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
+   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}${p.k==="son"?"":`<div class="note small">${kasaHint(p.k)}</div>`}<button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
   $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
     if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
     save();$("sheet").hidden=true;renderTop();renderSvc();if(after)after();};}
@@ -346,4 +346,4 @@ function svEnd(allServed){const g=SVG_;if(!g||g.over)return;g.over=true;const m=
   setInterval(()=>{try{renderSvc();const calm=VIEW==="home"&&$("sheet").hidden&&$("dlg").hidden&&!SVG_&&$("tutTip").hidden&&!document.querySelector(".celeb:not([hidden])");quiet=calm?quiet+1:0;
     if(quiet>=2&&svUnlocked()&&!MG().pg.includes("acilis")&&seen(S.chapter)){quiet=0;openKasa(KASA[0],()=>{giftTz();toast("Dede tezgâhta sana birkaç tabak bırakmış. Servis saati düğmesine bas!");renderSvc();});}}catch(e){}},2500);
 })();
-if(window.__FAST)window.__SV={SV_DIFF,SV_ECO,MG,tzPut,svStart,svEnd,openLokHub,svTapStock,svTapBurner,svTapCust,svSpawn,REWARDS,RENO,KASA,get G(){return SVG_;},get S(){return S;},renderSvc,svClose,openKasa};
+if(window.__FAST)window.__SV={SV_DIFF,SV_ECO,MG,tzPut,svStart,svEnd,openLokHub,openKasa,svTapStock,svTapBurner,svTapCust,svSpawn,REWARDS,RENO,KASA,get G(){return SVG_;},get S(){return S;},renderSvc,svClose,openKasa};

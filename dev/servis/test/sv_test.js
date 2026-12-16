@@ -33,6 +33,10 @@ const ok=(c,m)=>{if(!c){console.log("FAIL:",m);process.exitCode=1;}else console.
   ok(!G.guide&&w.__SV.MG().rehber===1,"ilk servisten sonra 3 adım bitti, bir daha çıkmaz");
   w.__SV.svEnd(false);const m=w.__SV.MG();ok(m.lira>lira0&&m.plays===1,"lira kasaya girdi: "+m.lira);
   ok(m.tz.reduce((a,x)=>a+x.n,0)===2,"kalan 2 porsiyon tezgâha döndü");
+  // 3b) kasa defteri: açılan sayfanın altında kendi ipucu tekrar yazılmaz
+  {const mm=w.__SV.MG();const pg0=mm.pg.slice();mm.pg=["acilis"];w.__SV.openKasa(w.__SV.KASA.find(p=>p.k==="ilk"));
+   const tx=w.document.getElementById("paper").textContent;ok(!/İlk servisten sonra/.test(tx)&&/ilk yenilemeyi/.test(tx),"kasa defteri 2. sayfada doğru ipucu");
+   w.document.getElementById("sheet").hidden=true;mm.pg=pg0;}
   // 4) yenileme + kayıt
   m.lira=1000;m.pg=["acilis","ilk"];w.__SV.openLokHub();const rn=w.document.querySelector('.rn[data-r="isik"]');rn.click();ok(m.reno.isik===1&&m.lira===880,"ilk yenileme alındı");
   const rn2=w.document.querySelector('.rn[data-r="kilim"]');rn2.click();ok(!m.reno.kilim,"sırası gelmeyen yenileme alınmadı");
