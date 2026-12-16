@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.__BUILD="1797402468";</script>
+<script>window.__BUILD="1797402698";</script>
 <title>Dedemin Lokantası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Caveat:wght@600&display=swap">
@@ -3177,7 +3177,7 @@ const kasaHint=()=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k));if(!p
   return {acilis:"",ilk:"İlk servisten sonra defterde yeni bir sayfa açılacak.",reno1:"Lokantada ilk yenilemeyi yapınca bir sayfa daha çıkacak.",semaver:"Semaveri parlatınca dibinde bir şey bulabilirsin.",reno4:"Dört yenilemeden sonra yeni sayfa.",son:"Bütün yenilemeler bitince küçük çekmece açılacak."}[p.k]||"";};
 function openKasa(p,after){const m=MG();
   $("paper").innerHTML=`<div class="phead"><img src="${FACES.dede}" alt=""><div><div class="date">${p.d}</div><div class="pwho">${p.t}</div></div></div><div class="hand">${dedeFix(p.h)}</div>
-   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}<div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
+   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}${p.k==="son"?"":`<div class="note small">${kasaHint()}</div>`}<button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
   $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
     if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
     save();$("sheet").hidden=true;renderTop();renderSvc();if(after)after();};}

@@ -54,7 +54,7 @@ const kasaHint=()=>{const m=MG();const p=KASA.find(q=>!m.pg.includes(q.k));if(!p
   return {acilis:"",ilk:"İlk servisten sonra defterde yeni bir sayfa açılacak.",reno1:"Lokantada ilk yenilemeyi yapınca bir sayfa daha çıkacak.",semaver:"Semaveri parlatınca dibinde bir şey bulabilirsin.",reno4:"Dört yenilemeden sonra yeni sayfa.",son:"Bütün yenilemeler bitince küçük çekmece açılacak."}[p.k]||"";};
 function openKasa(p,after){const m=MG();
   $("paper").innerHTML=`<div class="phead"><img src="${FACES.dede}" alt=""><div><div class="date">${p.d}</div><div class="pwho">${p.t}</div></div></div><div class="hand">${dedeFix(p.h)}</div>
-   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}<div class="note small">${kasaHint()}</div><button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
+   ${p.k==="son"?`${SVI("cekmece")?`<img class="svdrw" src="${SVI("cekmece")}" alt="">`:""}<div class="note">Çekmecedeki lira kesene girdi: <b>+5 🪙</b></div>`:""}${p.k==="son"?"":`<div class="note small">${kasaHint()}</div>`}<button class="btn" type="button" id="kasaOk">Defteri kapat</button>`;
   $("sheet").hidden=false;SFX("page");$("kasaOk").onclick=()=>{const m=MG();if(!m.pg.includes(p.k))m.pg.push(p.k);
     if(p.k==="son"&&!m.sonOdul){m.sonOdul=1;S.gold=(S.gold||0)+5;}
     save();$("sheet").hidden=true;renderTop();renderSvc();if(after)after();};}
